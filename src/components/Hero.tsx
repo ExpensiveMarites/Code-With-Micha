@@ -232,7 +232,6 @@ export default function Hero() {
             <p>&nbsp;&nbsp;Ok(<span className="text-purple-400">new</span> &#123; state = 1 &#125;);</p>
           </motion.div>
 
-          {/* Glowing particle rings backdrop */}
           <div className="absolute -z-10 w-80 h-80 rounded-full border border-purple-500/5 animate-[pulse_8s_infinite] pointer-events-none" />
         </div>
         
