@@ -1,0 +1,16 @@
+<svg width="720" height="480" viewBox="0 0 720 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="720" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8" />
+      <stop offset="1" stop-color="#F472B6" />
+    </linearGradient>
+  </defs>
+  <rect width="720" height="480" rx="32" fill="#07101D" />
+  <path d="M120 120C140 80 210 70 270 98C320 120 400 140 470 110C520 90 560 100 620 140" stroke="url(#g3)" stroke-width="8" stroke-linecap="round" fill="none" />
+  <circle cx="240" cy="220" r="26" fill="#38BDF8" />
+  <circle cx="420" cy="180" r="20" fill="#F472B6" />
+  <circle cx="580" cy="250" r="30" fill="#ffffff" fill-opacity="0.14" />
+  <rect x="130" y="330" width="460" height="22" rx="11" fill="#ffffff" fill-opacity="0.06" />
+  <text x="120" y="70" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="700" font-size="34">Quantum Lab</text>
+  <text x="120" y="110" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="18">Futuristic developer platform for API design.</text>
+</svg>
