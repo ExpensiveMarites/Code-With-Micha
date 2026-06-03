@@ -68,7 +68,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 1 }}
               className="text-xs md:text-sm font-mono tracking-[0.25em] text-cyan-400 uppercase font-semibold"
             >
-              Computer Engineering Graduate & Full-Stack Developer
+              I build modern web applications.
             </motion.h4>
             
             <motion.h1
@@ -77,12 +77,12 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 1.1, ease: 'easeOut' }}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-display font-extrabold tracking-tighter text-white leading-[0.9] uppercase"
             >
-              I build <br />
+              Hi, I'm <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-fuchsia-500 drop-shadow-[0_0_15px_rgba(34,211,238,0.25)]">
-                MODERN
+                Michaela 
               </span>
               <br />
-              WEB APPLICATIONS.<span className="text-cyan-400">.</span>
+              Joyce Raquin<span className="text-cyan-400">.</span>
             </motion.h1>
           </div>
 
