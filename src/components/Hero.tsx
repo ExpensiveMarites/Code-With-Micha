@@ -32,7 +32,6 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-screen w-full flex items-center justify-center pt-24 pb-16 px-4 md:px-8 overflow-hidden bg-mesh-grid"
     >
-      {/* Dynamic spot gradient tracking cursor */}
       <div 
         className="absolute inset-0 pointer-events-none transition-opacity duration-300 z-0"
         style={{
@@ -40,17 +39,14 @@ export default function Hero() {
         }}
       />
 
-      {/* Extreme ambient backdrops */}
       <div className="absolute top-1/4 left-1/4 w-[40vw] h-[40vw] rounded-full bg-indigo-500/10 blur-[130px] animate-pulse pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[40vw] h-[40vw] rounded-full bg-purple-500/10 blur-[150px] animate-pulse pointer-events-none" />
 
-      {/* Main asymmetric 2-column container */}
       <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10 relative">
         
         {/* Left Column: Story introduction & text block */}
         <div className="lg:col-span-7 flex flex-col items-start gap-6 text-left">
           
-          {/* Active status bubble */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -60,7 +56,6 @@ export default function Hero() {
             <span className="text-[10px] font-bold tracking-[0.3em] text-cyan-400 uppercase">AVAILABLE FOR OPPORTUNITIES</span>
           </motion.div>
 
-          {/* Staggered text reveals */}
           <div className="flex flex-col gap-2">
             <motion.h4
               initial={{ opacity: 0, x: -20 }}
@@ -95,7 +90,6 @@ export default function Hero() {
             Creating modern web applications with React.js, .NET Core, SQL, and WordPress.
           </motion.p>
 
-          {/* Staggered Floating Hardware Logs inside terminal capsule */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -119,14 +113,12 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Interactive Call to Actions */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.6 }}
             className="flex flex-wrap items-center gap-4 mt-2"
           >
-            {/* View Projects CTA */}
             <button
               onClick={() => handleCtaClick('projects')}
               className="px-8 py-4 bg-cyan-500 text-black font-extrabold text-xs tracking-widest rounded-sm hover:shadow-[0_0_20px_rgba(34,211,238,0.4)] hover:bg-cyan-400 transition-all duration-300 cursor-pointer uppercase font-mono"
@@ -134,7 +126,6 @@ export default function Hero() {
               VIEW PROJECTS
             </button>
 
-            {/* Resume / Contact CTA */}
             <button
               onClick={() => handleCtaClick('contact')}
               className="px-8 py-4 bg-transparent border border-white/20 text-white font-extrabold text-xs tracking-widest rounded-sm hover:bg-white/5 transition-all duration-300 cursor-pointer uppercase font-mono"
@@ -147,7 +138,6 @@ export default function Hero() {
         {/* Right Column: Interactive orbiting planetary tech core & floating cards */}
         <div className="lg:col-span-5 relative flex items-center justify-center min-h-[450px]">
           
-          {/* Cosmic Center Core server node */}
           <motion.div
             onMouseEnter={() => setIsHoveredCore(true)}
             onMouseLeave={() => setIsHoveredCore(false)}
@@ -170,14 +160,12 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Interactive Rotating Planetary orbit rings */}
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
             
             {/* Orbit paths */}
             <div className="absolute w-[320px] h-[320px] rounded-full border border-purple-500/10 transform rotate-45" />
             <div className="absolute w-[420px] h-[400px] rounded-full border border-cyan-500/15 transform -rotate-12" />
 
-            {/* Orbiting Tech Node 1: React */}
             <motion.div
               animate={{
                 x: [130, -30, -130, 30, 130],
@@ -191,7 +179,6 @@ export default function Hero() {
               <span className="text-[10px] font-mono text-cyan-300 font-bold">React</span>
             </motion.div>
 
-            {/* Orbiting Tech Node 2: .NET API */}
             <motion.div
               animate={{
                 x: [-120, 60, 120, -60, -120],
@@ -204,7 +191,6 @@ export default function Hero() {
               <span className="text-[10px] font-mono text-purple-300 font-bold">.NET API</span>
             </motion.div>
 
-            {/* Orbiting Tech Node 3: SQL */}
             <motion.div
               animate={{
                 x: [-40, 120, -50, -120, -40],
