@@ -6,7 +6,6 @@ import Hero from './components/Hero';
 import About from './components/About';
 import SkillsNetwork from './components/SkillsNetwork';
 import Projects from './components/Projects';
-import ExperiencePathway from './components/ExperiencePathway';
 import WhyHireMe from './components/WhyHireMe';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -122,7 +121,6 @@ export default function App() {
           <Footer />
         </div>
       )}
-
     </div>
   );
 }

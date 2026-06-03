@@ -20,6 +20,7 @@ export interface SkillNode {
   id: string
   label: string
   category: 'Frontend' | 'Backend' | 'tools' | 'soft-skills'
+  
   x: number
   y: number
   connectedTo: string[]

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageSquare, Flame, Lightbulb, Users, Database, Star, Trophy } from 'lucide-react';
+import { Flame, Lightbulb, Database, Star, Trophy } from 'lucide-react';
 
 const STATS = [
   {

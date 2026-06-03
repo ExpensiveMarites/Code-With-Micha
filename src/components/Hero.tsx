@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Terminal, ArrowRight, Code, Cpu, Sparkles, Database, Layers } from 'lucide-react';
+import { Code, Cpu, Database } from 'lucide-react';
 
 export default function Hero() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });

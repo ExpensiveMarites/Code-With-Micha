@@ -1,18 +1,16 @@
-import React, { useState, useRef } from 'react';
+import { type FormEvent, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, GitBranch, Link, Mail, MessageCircle, Terminal, CheckCircle2 } from 'lucide-react';
+import { Send, GitBranch, Link, Mail, CheckCircle2 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   // const [isTransmitting, setIsTransmitting] = useState(false);
   const [transmissionSuccess, setTransmissionSuccess] = useState(false);
-  const [transmissionStep, setTransmissionStep] = useState(0);
 
-  const formRef = useRef();
   
 
-  const handleTransmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleTransmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!formData.name || !formData.email || !formData.message) return;

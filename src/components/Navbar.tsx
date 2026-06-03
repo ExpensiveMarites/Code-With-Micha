@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Cpu, GitBranch, Link } from 'lucide-react';
+import { Menu, X, GitBranch, Link } from 'lucide-react';
 
 // const NAV_ITEMS = [
 //   { label: 'System', href: '#hero', id: 'hero' },
