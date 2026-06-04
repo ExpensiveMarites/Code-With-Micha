@@ -28,7 +28,7 @@ const STATS = [
 
 const TRAITS = [
   { title: 'Full-Stack Development', desc: 'Built web applications using React.js, .NET Core, SQL, REST APIs, and modern frontend technologies.', icon: Database },
-  { title: 'Rigorous Problem Solving', desc: 'As a Computer Engineering student, debugging is a formal protocol. I analyze instruction logs, network stacks, and compiler warnings systematically.', icon: Lightbulb },
+  { title: 'Rigorous Problem Solving', desc: 'I enjoy solving complex technical problems through systematic debugging, leveraging logs, network diagnostics, and compiler feedback to pinpoint and fix issues.', icon: Lightbulb },
   { title: 'Adaptability & Grit', desc: 'Whether mastering new framework specifications, compiling physical assembly codes, or updating live data pipelines, my study and career track is marked by fast adaptation.', icon: Trophy }
 ];
 
