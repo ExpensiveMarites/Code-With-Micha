@@ -174,7 +174,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     tech: ['WordPress', 'Elementor', 'AWS EC2', 'Ubuntu', 'Hostinger'],
     bannerUrl: new URL('../assets/WP.jpg', import.meta.url).href,
     githubUrl: '',
-    demoUrl: '',
+    demoUrl: 'https://ess-test.shop/',
     note: 'Private institutional project',
     type: 'web',
     status: 'Private Client Project',
