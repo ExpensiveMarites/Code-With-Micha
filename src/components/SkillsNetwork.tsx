@@ -1,342 +1,109 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { SKILL_NODES } from '../data/portfolioData';
-import { Code, Cpu, Database, Wind, Sparkles, Monitor, Sliders, MessageSquare, Flame, Layers, Globe, Star } from 'lucide-react';
-import type { SkillNode } from '../types';
+import { motion } from 'framer-motion';
+import { Code, Cpu, Database, GitBranch } from 'lucide-react';
 
-// Map icon string names directly to Lucide icons
-const ICON_MAP: Record<string, React.ComponentType<any>> = {
-  React: Code,
-  Code: Code,
-  Wind: Wind,
-  Sparkles: Sparkles,
-  Cpu: Cpu,
-  Database: Database,
-  Globe: Globe,
-  Monitor: Monitor,
-  Sliders: Sliders,
-  MessageSquare: MessageSquare,
-  Flame: Flame,
-  Layers: Layers
-};
+const SKILL_GROUPS = [
+  {
+    title: 'Frontend',
+    subtitle: 'Interface systems that feel polished and intuitive',
+    icon: Code,
+    accent: 'from-cyan-500/30 to-cyan-400/10',
+    items: [
+      { name: 'React', detail: 'Built responsive components and interactive flows for CineVerse and client-facing product experiences.' },
+      { name: 'JavaScript', detail: 'Used modern JavaScript patterns to keep interfaces dynamic, readable, and maintainable.' },
+      { name: 'Tailwind CSS', detail: 'Applied utility-driven styling to create crisp layouts and consistent visual systems.' },
+      { name: 'Framer Motion', detail: 'Added subtle motion to improve experience without overwhelming the interface.' }
+    ]
+  },
+  {
+    title: 'Backend',
+    subtitle: 'Reliable logic and service layers behind the UI',
+    icon: Cpu,
+    accent: 'from-violet-500/30 to-purple-400/10',
+    items: [
+      { name: 'ASP.NET Core', detail: 'Worked with API-driven architecture and backend services for enterprise and full-stack solutions.' },
+      { name: 'RESTful APIs', detail: 'Connected data and services through thoughtful request handling and structured responses.' },
+      { name: 'SQL Server', detail: 'Used relational data design and queries to support real-world application workflows.' }
+    ]
+  },
+  {
+    title: 'Database',
+    subtitle: 'Clear data structures that support real product needs',
+    icon: Database,
+    accent: 'from-emerald-500/30 to-emerald-400/10',
+    items: [
+      { name: 'Relational Modeling', detail: 'Structured data carefully so business logic and reporting remain dependable.' },
+      { name: 'Query Optimization', detail: 'Focused on reading, updating, and retrieving information efficiently in production-style contexts.' },
+      { name: 'Reporting Integration', detail: 'Helped support reporting needs through integrated queries and reports in ERP-related work.' }
+    ]
+  },
+  {
+    title: 'Development Tools',
+    subtitle: 'Workflow habits that keep delivery clean and collaborative',
+    icon: GitBranch,
+    accent: 'from-fuchsia-500/30 to-fuchsia-400/10',
+    items: [
+      { name: 'Git & GitHub', detail: 'Managed version control and collaborative development across feature work and updates.' },
+      { name: 'AWS', detail: 'Supported deployment and hosting tasks for production-facing websites and applications.' },
+      { name: 'WordPress', detail: 'Delivered and maintained a live institutional website with structured content and responsive layout needs.' }
+    ]
+  }
+];
 
 export default function SkillsNetwork() {
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'frontend' | 'backend' | 'tools' | 'soft-skills'>('all');
-  const [activeNode, setActiveNode] = useState<SkillNode | null>(SKILL_NODES[0]); // default to first
-  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-
-  // const categories = [
-  //   { id: 'all', label: 'All Clusters' },
-  //   { id: 'frontend', label: 'Frontend UI' },
-  //   { id: 'backend', label: 'Backend APIs' },
-  //   { id: 'hardware-ce', label: 'Hardware Logical' },
-  //   { id: 'soft-skills', label: 'Cognitive / Comms' }
-  // ];
-
-  const categories = [
-    { id: 'all', label: 'All Skills' },
-    { id: 'frontend', label: 'Frontend' },
-    { id: 'backend', label: 'Backend' },
-    { id: 'tools', label: 'Tools & Platforms' },
-    { id: 'soft-skills', label: 'Professional Skills' }
-  ];
-
-  const CATEGORY_LABELS = {
-    frontend: 'Frontend Development',
-    backend: 'Backend Development',
-    tools: 'Tools & Platforms',
-    'soft-skills': 'Professional Skills'
-  };
-
-  // Helper to determine line connection opacity
-  const getConnectionOpacity = (nodeA: SkillNode, nodeB: SkillNode) => {
-    // Determine category filters
-    if (selectedCategory !== 'all') {
-      if (nodeA.category !== selectedCategory || nodeB.category !== selectedCategory) {
-        return 0.05;
-      }
-    }
-    // Hover highlight mode
-    if (hoveredNode) {
-      if (nodeA.id === hoveredNode || nodeB.id === hoveredNode) {
-        return 0.6; // strong bright connection when node is hovered
-      }
-      return 0.08;
-    }
-    return 0.2; // default connection
-  };
-
-  // Pre-calculated beautiful connection pairs representing logical constellation bridges
-  const CONNECTIONS = [
-    ['s1', 's2'], // React - JS
-    ['s1', 's3'], // React - Tailwind
-    ['s1', 's4'], // React - Framer
-    ['s2', 's5'], // JS - .NET 
-    ['s5', 's6'], // .NET - SQL
-    ['s5', 's7'], // .NET - RESTful
-    ['s6', 's7'], // SQL - RESTful
-    ['s7', 's1'], // RESTful - React
-    // ['s5', 's8'], 
-    // ['s8', 's9'], 
-    ['s5', 's8'], // .NET -> SQL
-    ['s8', 's9'], // SQL -> AWS
-    ['s9', 's1'], // AWS -> React
-    ['s10', 's11'], // Comms - Soft skills
-    ['s11', 's12'],
-    ['s12', 's1'], // logic - React
-    ['s10', 's2'], // comms - JS API
-  ];
-
   return (
-    <section id="skills" className="relative py-28 px-4 md:px-8 bg-[#020205] overflow-hidden bg-mesh-grid">
-      
-      {/* Decorative Constellation Stars Backdrop */}
-      <div className="absolute inset-0 pointer-events-none opacity-40">
-        <div className="absolute top-1/4 left-1/3 w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping" />
-        <div className="absolute top-2/3 right-1/4 w-1 h-1 bg-purple-400 rounded-full animate-pulse" />
-        <div className="absolute top-1/2 right-1/3 w-1 h-1 bg-emerald-400 rounded-full animate-ping" />
-      </div>
+    <section id="skills" className="relative overflow-hidden bg-[#020205] px-4 py-28 md:px-8">
+      <div className="absolute inset-0 bg-mesh-grid opacity-40" />
+      <div className="absolute left-1/4 top-1/3 h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl" />
+      <div className="absolute bottom-1/4 right-1/4 h-28 w-28 rounded-full bg-purple-400/10 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Constellation Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="font-mono text-xs text-cyan-400 tracking-[0.3em] uppercase block mb-3">
-            // TECHNOLOGIES I WORK WITH
-          </span>
-
-          <h2 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight mb-6">
-            Technical Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-emerald-400 to-purple-400 text-glow-cyan">
-              Tools
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <span className="mb-3 block font-mono text-xs uppercase tracking-[0.3em] text-cyan-400">// Skills & Tools</span>
+          <h2 className="text-3xl font-display font-bold tracking-tight text-white sm:text-5xl">
+            Technologies I use to build
+            <span className="ml-3 bg-gradient-to-r from-cyan-400 via-emerald-400 to-purple-400 bg-clip-text text-transparent">
+              thoughtful products
             </span>
           </h2>
-
-          <p className="text-gray-400 text-sm leading-relaxed max-w-xl mx-auto">
-            Technologies, frameworks, and tools I use to develop responsive web applications, enterprise solutions, and production-ready digital products.
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-slate-400 sm:text-base">
+            I focus on practical implementation: choosing the right stack, shipping with intention, and making sure each project feels polished for its audience.
           </p>
+        </div>
 
-          {/* Filtering Hub */}
-          <div className="flex flex-wrap justify-center gap-2 mt-8">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id as any)}
-                className={`px-4 py-2 rounded-full font-mono text-xs transition-all duration-300 border cursor-pointer ${
-                  selectedCategory === cat.id
-                    ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200 shadow-[0_0_15px_rgba(34,211,238,0.25)]'
-                    : 'bg-white/5 border-white/10 text-gray-400 hover:text-white hover:border-white/20'
-                }`}
+        <div className="grid gap-6 lg:grid-cols-4">
+          {SKILL_GROUPS.map((group, index) => {
+            const Icon = group.icon;
+            return (
+              <motion.article
+                key={group.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.1 }}
+                className="rounded-[1.75rem] border border-white/10 bg-white/5 p-6 shadow-[0_0_35px_rgba(34,211,238,0.08)] backdrop-blur-xl"
               >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Dynamic Interactive Constellation Matrix Area */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Interactive Node Map Container (Asymmetric, wide viewport) */}
-          <div className="lg:col-span-8 bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-md relative h-[450px] sm:h-[550px] overflow-hidden select-none shadow-inner">
-            
-            {/* Corner Bracket decorations */}
-            <div className="absolute top-4 left-4 font-mono text-[9px] text-cyan-400/40">SKILLS_MAP</div>
-            <div className="absolute bottom-4 right-4 font-mono text-[9px] text-purple-400/40">TECH_STACK: ACTIVE</div>
-
-            {/* Neural Network Connections SVG layer */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none">
-              <defs>
-                <linearGradient id="purple-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#a855f7" />
-                  <stop offset="100%" stopColor="#06b6d4" />
-                </linearGradient>
-                <linearGradient id="cyan-green" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#06b6d4" />
-                  <stop offset="100%" stopColor="#10b981" />
-                </linearGradient>
-              </defs>
-
-              {CONNECTIONS.map(([idA, idB], idx) => {
-                const nodeA = SKILL_NODES.find(n => n.id === idA);
-                const nodeB = SKILL_NODES.find(n => n.id === idB);
-                if (!nodeA || !nodeB) return null;
-
-                const opacity = getConnectionOpacity(nodeA, nodeB);
-                const isLineActive = hoveredNode === idA || hoveredNode === idB;
-
-                return (
-                  <motion.line
-                    key={idx}
-                    x1={`${nodeA.x}%`}
-                    y1={`${nodeA.y}%`}
-                    x2={`${nodeB.x}%`}
-                    y2={`${nodeB.y}%`}
-                    stroke={isLineActive ? "url(#purple-cyan)" : "rgba(168, 85, 247, 0.25)"}
-                    strokeWidth={isLineActive ? 2 : 1}
-                    animate={{
-                      strokeDasharray: isLineActive ? "6, 4" : "none",
-                      strokeDashoffset: isLineActive ? [0, -20] : 0,
-                    }}
-                    transition={{
-                      strokeDashoffset: { repeat: Infinity, duration: 1, ease: 'linear' },
-                      duration: 0.3
-                    }}
-                    style={{ opacity }}
-                  />
-                );
-              })}
-            </svg>
-
-            {/* Dynamic Interactive HTML nodes absolute layers */}
-            {SKILL_NODES.map((node) => {
-              const IconComponent = ICON_MAP[node.iconName] || Code;
-              const isSelected = activeNode?.id === node.id;
-              const isDimmed = selectedCategory !== 'all' && node.category !== selectedCategory;
-              const isHovered = hoveredNode === node.id;
-
-              // Color codes depending on category
-              let nodeBorderColor = 'border-purple-500/30';
-              let nodeGlowColor = 'rgba(168, 85, 247, ';
-              let iconTheme = 'text-purple-400';
-              if (node.category === 'frontend') {
-                nodeBorderColor = 'border-cyan-500/40';
-                nodeGlowColor = 'rgba(6, 182, 212, ';
-                iconTheme = 'text-cyan-400';
-              } else if (node.category === 'tools') {
-                nodeBorderColor = 'border-emerald-500/40';
-                nodeGlowColor = 'rgba(16, 185, 129, ';
-                iconTheme = 'text-emerald-400';
-              } else if (node.category === 'soft-skills') {
-                nodeBorderColor = 'border-yellow-500/40';
-                nodeGlowColor = 'rgba(234, 179, 8, ';
-                iconTheme = 'text-yellow-400';
-              }
-
-              return (
-                <div
-                  key={node.id}
-                  className="absolute transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300"
-                  style={{
-                    left: `${node.x}%`,
-                    top: `${node.y}%`,
-                    opacity: isDimmed ? 0.25 : 1,
-                    zIndex: isHovered || isSelected ? 30 : 10
-                  }}
-                >
-                  {/* Floating Pulsing Ring behind active/hovered node */}
-                  {(isSelected || isHovered) && (
-                    <span 
-                      className="absolute -inset-4 rounded-full animate-ping opacity-30 pointer-events-none"
-                      style={{ backgroundColor: `${nodeGlowColor}0.4)` }}
-                    />
-                  )}
-
-                  {/* Core Interactive Node Capsule */}
-                  <button
-                    onClick={() => setActiveNode(node)}
-                    onMouseEnter={() => setHoveredNode(node.id)}
-                    onMouseLeave={() => setHoveredNode(null)}
-                    style={{
-                      boxShadow: isSelected || isHovered ? `0 0 25px ${nodeGlowColor}0.35)` : 'none',
-                    }}
-                    className={`p-2 sm:p-3 bg-[#0a0a1a]/95 hover:bg-[#15152a] border rounded-2xl flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer ${nodeBorderColor} ${
-                      isSelected ? 'scale-110 !border-white animate-pulse' : 'scale-100'
-                    }`}
-                  >
-                    <IconComponent className={`w-4 h-4 sm:w-5 sm:h-5 ${iconTheme}`} />
-                    <span className="text-[9px] sm:text-[11px] font-mono font-bold text-white whitespace-nowrap">
-                      {node.name}
-                    </span>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Right Column: Node Details & Diagnostic Card */}
-          <div className="lg:col-span-4 h-full flex flex-col justify-between">
-            <AnimatePresence mode="wait">
-              {activeNode ? (
-                <motion.div
-                  key={activeNode.id}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.3 }}
-                  className="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-md flex flex-col justify-between h-full relative overflow-hidden shadow-2xl min-h-[350px]"
-                >
-                  {/* Neon laser head accent line */}
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-purple-500 to-emerald-400" />
-
-                  {/* Top content */}
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-4 uppercase">
-                      <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                      <span>Category:{CATEGORY_LABELS[activeNode.category]}</span>
-                      {/* <span>Cluster: {activeNode.category}</span> */}
-                    </div>
-
-                    <h3 className="text-2xl font-display font-black text-white mb-2 tracking-tight">
-                      {activeNode.name}
-                    </h3>
-
-                    {/* Custom Gauge meter indicator instead of progress bars */}
-                    <div className="flex items-center gap-4 py-3 border-y border-purple-500/10 mb-4">
-                      <div className="relative w-14 h-14 flex items-center justify-center">
-                        <svg className="w-full h-full transform -rotate-90">
-                          {/* Background ring */}
-                          <circle cx="28" cy="28" r="22" stroke="rgba(255,255,255,0.03)" strokeWidth="4" fill="transparent" />
-                          {/* Colored foreground ring */}
-                          <circle 
-                            cx="28" 
-                            cy="28" 
-                            r="22" 
-                            stroke="#22d3ee" 
-                            strokeWidth="4" 
-                            fill="transparent" 
-                            strokeDasharray={`${2 * Math.PI * 22}`}
-                            strokeDashoffset={`${2 * Math.PI * 22 * (1 - activeNode.level / 100)}`}
-                          />
-                        </svg>
-                        <span className="absolute font-mono text-xs text-white font-bold">{activeNode.level}%</span>
-                      </div>
-                      <div>
-                        <span className="font-mono text-[10px] text-gray-500 block uppercase">
-                          PROFICIENCY
-                        </span>
-
-                        <span className="text-xs text-purple-300 font-sans font-medium">
-                          Production Experience
-                        </span>
-                      </div>
-                    </div>
-
-                    <p className="text-gray-300 text-xs font-sans leading-relaxed">
-                      {activeNode.description}
-                    </p>
+                <div className={`mb-5 rounded-2xl bg-gradient-to-br ${group.accent} p-3`}>
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#07111d]/80 text-cyan-300">
+                    <Icon className="h-5 w-5" />
                   </div>
-
-                  {/* Bottom context block */}
-                  <div className="mt-6 pt-4 border-t border-purple-500/10">
-                    <span className="text-[10px] font-mono text-gray-500 block">SYSTEM_AUDIT_LOGS</span>
-                    <p className="font-mono text-[11px] text-emerald-400 mt-1 flex items-center gap-1.5 leading-tight">
-                      <Star className="w-3 h-3 text-glow-cyan" /> Applied in real-world projects and production environments.
-                    </p>
-                  </div>
-                </motion.div>
-              ) : (
-                <div className="bg-white/5 border border-white/10 rounded-3xl p-8 text-center flex flex-col justify-center items-center h-full min-h-[350px]">
-                  <Cpu className="w-12 h-12 text-purple-400 mb-4 opacity-40 animate-pulse" />
-                  <p className="text-xs font-mono text-gray-500">
-                    Select a skill to view technologies, experience, and project applications.
-                  </p>
                 </div>
-              )}
-            </AnimatePresence>
-          </div>
-          
+                <h3 className="text-xl font-semibold text-white">{group.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-400">{group.subtitle}</p>
+                <ul className="mt-5 space-y-3">
+                  {group.items.map((item) => (
+                    <li key={item.name} className="rounded-2xl border border-white/10 bg-[#07111d]/70 p-3">
+                      <div className="mb-1 flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold text-slate-100">{item.name}</span>
+                        <span className="text-[10px] uppercase tracking-[0.25em] text-cyan-300">Applied</span>
+                      </div>
+                      <p className="text-sm leading-7 text-slate-400">{item.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

@@ -1,8 +1,6 @@
 import type { SkillNode, ProjectItem, JourneyNode } from '../types';
 
-
 export const SKILL_NODES: SkillNode[] = [
-  // Frontend Nodes (Cyan Theme)
   {
     id: 's1',
     name: 'React',
@@ -43,8 +41,6 @@ export const SKILL_NODES: SkillNode[] = [
     iconName: 'Sparkles',
     description: 'Orchestrated layouts, spring configurations, keyframe animations, and gestures.'
   },
-
-  // Backend Group (Purple Theme)
   {
     id: 's5',
     name: '.NET API',
@@ -57,7 +53,7 @@ export const SKILL_NODES: SkillNode[] = [
   },
   {
     id: 's6',
-    name: 'SQL Databases',
+    name: 'SQL Server',
     category: 'backend',
     level: 88,
     x: 60,
@@ -75,18 +71,6 @@ export const SKILL_NODES: SkillNode[] = [
     iconName: 'Globe',
     description: 'Payload serialization, rate limits, interceptors, error handling, and parallel requests.'
   },
-
-  // Computer Engineering Core (Green Theme)
-  // {
-  //   id: 's8',
-  //   name: 'Computer Engineering',
-  //   category: 'hardware-ce',
-  //   level: 90,
-  //   x: 75,
-  //   y: 45,
-  //   iconName: 'Monitor',
-  //   description: 'Digital logic circuits, CPU pipeline simulation, instruction registers, and microcontrollers.'
-  // },
   {
     id: 's8',
     name: 'Git & GitHub',
@@ -97,16 +81,6 @@ export const SKILL_NODES: SkillNode[] = [
     iconName: 'Monitor',
     description: 'Version control, branching strategies, pull requests, collaboration workflows, and repository management.'
   },
-  // {
-  //   id: 's9',
-  //   name: 'IoT & Hardware Interfacing',
-  //   category: 'hardware-ce',
-  //   level: 82,
-  //   x: 85,
-  //   y: 30,
-  //   iconName: 'Sliders',
-  //   description: 'Sensor communications, analog-to-digital conversions, serial ports, and custom electronic layout design.'
-  // },
   {
     id: 's9',
     name: 'AWS & Cloud',
@@ -117,8 +91,6 @@ export const SKILL_NODES: SkillNode[] = [
     iconName: 'Globe',
     description: 'Cloud deployment, hosting, storage services, scalability, and application monitoring.'
   },
-
-  // Soft Skills & Work Ethic (Gold Theme)
   {
     id: 's10',
     name: 'Communication',
@@ -155,54 +127,84 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'movie-streaming',
     title: 'CineVerse: Immersive Streaming Platform',
-    description: 'An advanced web streaming application with dynamic hero banners, TMDB API-backed searching, and video projection setups. Features customized responsive layouts and animated category expansion sliders.',
-    tech: ['React', 'Framer Motion', 'Tailwind CSS', 'TMDB API System', 'SVG Overlays'],
+    description: 'A polished streaming experience designed to feel as smooth as the content it showcases, blending cinematic browsing, responsive layouts, and playful motion systems.',
+    tech: ['React', 'Framer Motion', 'Tailwind CSS', 'TMDB API', 'TypeScript'],
     bannerUrl: new URL('../assets/Cineverse.png', import.meta.url).href,
     githubUrl: 'https://github.com/ExpensiveMarites/CineVerse',
     demoUrl: 'https://cine-verse-ebon.vercel.app/',
     type: 'web',
+    status: 'Featured Projects',
     stats: [
-      { label: 'Latency', value: '45ms' },
-      { label: 'Rating', value: '4.9/5' },
-      { label: 'Responsive', value: '100%' }
-    ]
+      { label: 'Focus', value: 'UI/UX' },
+      { label: 'Stack', value: 'React' },
+      { label: 'Outcome', value: 'Polished' }
+    ],
+    overview: 'CineVerse is my most ambitious front-end project so far, focused on transforming a movie discovery experience into a premium, immersive interface that feels editorial and intuitive.',
+    highlights: ['Responsive browsing experience', 'Animated content discovery flow', 'API-backed movie detail system'],
+    challenge: 'The main challenge was balancing visual richness with performance while keeping the experience lightweight and accessible.',
+    solution: 'I built a modular React interface with layered animations, optimized image handling, and a clear information hierarchy that makes browsing effortless.',
+    lessons: 'This project strengthened my instincts for creating memorable interfaces that still feel practical for real users.',
+    impact: 'The experience now communicates both aesthetic quality and technical discipline, which is exactly what I want recruiters to see in my work.',
+    role: 'Frontend Developer & Product Designer',
+    repoLabel: 'GitHub Repository',
+    demoLabel: 'Live Demo',
+    imageAlt: 'Browser mockup of the CineVerse streaming application interface.'
   },
-    {
+  {
     id: 'elizabeth-seton-website',
-    title: 'Elizabeth Seton School Website (WordPress)',
-    description: 'Rebuilt and maintained the official school website using WordPress and Elementor, improving responsiveness, usability, and overall user experience across desktop and mobile devices.',
+    title: 'Elizabeth Seton School Website',
+    description: 'A responsive institutional website rebuilt with a stronger content structure, cleaner messaging, and a mobile-first presentation that improved user clarity.',
     tech: ['WordPress', 'Elementor', 'AWS EC2', 'Ubuntu', 'Hostinger'],
     bannerUrl: new URL('../assets/WP.jpg', import.meta.url).href,
     githubUrl: '',
     demoUrl: 'https://ess-test.shop/',
     note: 'Private institutional project',
     type: 'web',
-    status: 'Private Client Project',
+    status: 'Client Website',
     stats: [
       { label: 'Platform', value: 'WordPress' },
-      { label: 'Hosting', value: 'Hostinger' },
+      { label: 'Hosting', value: 'AWS' },
       { label: 'Focus', value: 'Responsive' }
-    ]
+    ],
+    overview: 'This project focused on making a school website feel more welcoming, easier to navigate, and more consistent across devices.',
+    highlights: ['Clean content hierarchy', 'Mobile-friendly layout updates', 'Improved presentation for school communication'],
+    challenge: 'The website needed to remain approachable for a broad audience while also supporting institutional information clearly.',
+    solution: 'I structured the content intentionally, simplified the layout, and tuned the experience for fast browsing on different screens.',
+    lessons: 'This project sharpened my ability to turn functional requirements into polished, user-centered digital experiences.',
+    impact: 'The result is a more professional web presence that better serves students, parents, and staff.',
+    role: 'Frontend Developer & Content Experience Builder',
+    repoLabel: 'Private Repository',
+    demoLabel: 'View Website',
+    imageAlt: 'Screenshot of the Elizabeth Seton School WordPress website.'
   },
   {
     id: 'erp-system',
-    title: 'School ERP System (Elizabeth Seton School)',
-    description: 'Contributed to a multi-department school ERP system using React, .NET Core, and SQL, implementing and improving features across administrative modules.',
-    tech: ['React', '.NET Core', 'C#','ASP.NET', 'SQL', 'Tailwind CSS', 'LINQ', 'RDLC Reports'],
+    title: 'Elizabeth Seton School ERP',
+    description: 'A school management platform where I contributed to workflow-driven features that helped connect admin processes with a cleaner digital experience.',
+    tech: ['React', '.NET Core', 'C#', 'ASP.NET', 'SQL Server', 'Tailwind CSS', 'LINQ', 'RDLC Reports'],
     bannerUrl: new URL('../assets/ERP.png', import.meta.url).href,
     githubUrl: '',
     demoUrl: '',
     note: 'Private institutional system',
     type: 'fullstack',
-    status: 'Private Client Project',
+    status: 'Enterprise Platform',
     stats: [
       { label: 'Stack', value: 'Full-Stack' },
       { label: 'Modules', value: 'Enterprise' },
       { label: 'Role', value: 'Developer' }
-    ]
-  },
+    ],
+    overview: 'This ERP system gave me firsthand experience with the complexity of real administrative software and how strong user experience matters in daily operations.',
+    highlights: ['Role-based administrative workflows', 'Data-driven reporting and queries', 'Full-stack collaboration with backend services'],
+    challenge: 'The work required consistent logic, reliable data handling, and UI clarity for users managing real school operations.',
+    solution: 'I focused on stable feature implementation, cleaner integration points, and maintainable front-end interactions around the existing system.',
+    lessons: 'I learned how to balance reliability, maintainability, and usability in software that serves busy teams every day.',
+    impact: 'The experience strengthened my confidence working across business-critical systems rather than isolated demo apps.',
+    role: 'Full-Stack Developer',
+    repoLabel: 'Private Repository',
+    demoLabel: 'Internal System',
+    imageAlt: 'Dashboard-style screenshot of the Elizabeth Seton School ERP system.'
+  }
 ];
-
 
 export const JOURNEY_PATHWAY: JourneyNode[] = [
   {
@@ -248,14 +250,15 @@ export const JOURNEY_PATHWAY: JourneyNode[] = [
     type: 'milestone'
   }
 ];
+
 export const THE_WHY_STATEMENTS = [
   {
-    headline: "Building Software That Solves Real Problems.",
-    p: "I focus on creating responsive, scalable, and user-friendly applications that deliver practical value and great user experiences."
+    headline: 'Building Software That Solves Real Problems.',
+    p: 'I focus on creating responsive, scalable, and user-friendly applications that deliver practical value and great user experiences.'
   },
   {
-    headline: "Fast Learner and Adaptable.",
-    p: "I quickly adapt to new technologies, frameworks, and project requirements. Whether working with ERP systems, WordPress, cloud platforms, or frontend development, I continuously improve my skills to meet project goals."
+    headline: 'Fast Learner and Adaptable.',
+    p: 'I quickly adapt to new technologies, frameworks, and project requirements. Whether working with ERP systems, WordPress, cloud platforms, or frontend development, I continuously improve my skills to meet project goals.'
   },
   {
     headline: "Collaborative and Detail-Oriented.",

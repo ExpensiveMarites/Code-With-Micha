@@ -1,7 +1,7 @@
 export interface SkillNode {
   id: string;
   name: string;
-  category: 'frontend' | 'backend' | 'tools'   | 'soft-skills';
+  category: 'frontend' | 'backend' | 'tools' | 'soft-skills';
   level: number; // 0-100 percentage
   x: number; // custom SVG relative X percent
   y: number; // custom SVG relative Y percent
@@ -21,6 +21,16 @@ export interface ProjectItem {
   status?: string;
   type: 'web' | 'hardware' | 'fullstack';
   stats?: { label: string; value: string }[];
+  overview?: string;
+  highlights?: string[];
+  challenge?: string;
+  solution?: string;
+  lessons?: string;
+  impact?: string;
+  role?: string;
+  repoLabel?: string;
+  demoLabel?: string;
+  imageAlt?: string;
 }
 
 export interface JourneyNode {

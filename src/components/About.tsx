@@ -1,194 +1,89 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Flame, Lightbulb, Database, Star, Trophy } from 'lucide-react';
+import { BookOpen, Compass, Layers3 } from 'lucide-react';
 
-const STATS = [
+const STORY_POINTS = [
   {
-    value: '3+',
-    label: 'Projects Completed',
-    detail: 'Built ERP modules, an AWS-hosted WordPress website, and the CineVerse movie discovery platform.',
-    icon: Trophy,
-    color: 'text-cyan-400'
+    title: 'A foundation in empathy and communication',
+    description: 'My path into development started with a strong instinct for understanding people, organizing information, and translating needs into thoughtful digital experiences.',
+    icon: BookOpen
   },
   {
-    value: '5+',
-    label: 'Technologies Used',
-    detail: 'Hands-on experience with React.js, .NET Core, SQL, WordPress, AWS, and Tailwind CSS.',
-    icon: Database,
-    color: 'text-purple-400'
+    title: 'Driven by solving meaningful problems',
+    description: 'What keeps me going is the challenge of turning real requirements into reliable tools that help people move faster and work smarter.',
+    icon: Compass
   },
   {
-    value: '100%',
-    label: 'Continuous Learning',
-    detail: 'Committed to expanding my skills through real-world projects and new technologies.',
-    icon: Flame,
-    color: 'text-emerald-400'
+    title: 'Focused on polished product thinking',
+    description: 'I enjoy building interfaces that are intuitive, responsive, and memorable while pairing them with solid backend logic and maintainable architecture.',
+    icon: Layers3
   }
 ];
 
-const TRAITS = [
-  { title: 'Full-Stack Development', desc: 'Built web applications using React.js, .NET Core, SQL, REST APIs, and modern frontend technologies.', icon: Database },
-  { title: 'Rigorous Problem Solving', desc: 'I enjoy solving complex technical problems through systematic debugging, leveraging logs, network diagnostics, and compiler feedback to pinpoint and fix issues.', icon: Lightbulb },
-  { title: 'Adaptability & Grit', desc: 'Whether mastering new framework specifications, compiling physical assembly codes, or updating live data pipelines, my study and career track is marked by fast adaptation.', icon: Trophy }
-];
-
 export default function About() {
-  const [hoveredStat, setHoveredStat] = useState<number | null>(null);
-
   return (
-    <section id="about" className="relative py-28 px-4 md:px-8 bg-[#020205] overflow-hidden">
-      
-      {/* Mesh and gradient decorative elements */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
-      <div className="absolute -bottom-20 right-0 w-96 h-96 bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none" />
-      
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Asymmetrical Heading Section */}
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-20 gap-4">
+    <section id="about" className="relative overflow-hidden bg-[#020205] px-4 py-28 md:px-8">
+      <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
+      <div className="absolute -bottom-20 right-0 h-96 w-96 rounded-full bg-cyan-500/5 blur-[120px]" />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="mb-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="font-mono text-xs text-purple-400 tracking-[0.3em] uppercase block mb-3">// THE ORIGIN SUMMARY</span>
-            <h2 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight">
-              Human Empathy. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 text-glow-purple">
-                Hardware Precision.
+            <span className="mb-3 block font-mono text-xs uppercase tracking-[0.3em] text-purple-400">// About Me</span>
+            <h2 className="text-3xl font-display font-bold tracking-tight text-white sm:text-5xl">
+              From curiosity to
+              <span className="ml-3 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                product-minded development
               </span>
             </h2>
           </div>
-          <div className="max-w-md text-gray-400 text-sm leading-relaxed md:text-right font-mono">
-            &lt;about_meta&gt; Transitioning from a top-rated client representative into a forward-thinking full-stack software engineer. &lt;/about_meta&gt;
-          </div>
+          <p className="max-w-xl text-sm leading-8 text-slate-400 md:text-right">
+            I became interested in software development because I enjoy turning ideas into tools that feel effortless for the people using them.
+          </p>
         </div>
 
-        {/* Dynamic Asymmetric Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Morphing Blob & Active Story Card */}
-          <div className="lg:col-span-5 relative flex items-center justify-center">
-            
-            {/* Morphing Blob Styling */}
-            <div className="absolute w-72 h-72 sm:w-80 sm:h-80 bg-gradient-to-tr from-purple-600 to-cyan-400 rounded-full blur-[40px] opacity-25 animate-[spin_20s_linear_infinite]" 
-                 style={{ borderRadius: '40% 60% 70% 30% / 40% 50% 60% 50%' }} />
-
-            {/* Simulated Motherboard / Layered Glass Card */}
-            <motion.div
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="w-full max-w-sm bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-2xl relative overflow-hidden"
-            >
-              {/* Highlight gradient border */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-indigo-400 to-fuchsia-500" />
-              
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400">
-                  <Star className="w-6 h-6 animate-pulse" />
-                </div>
-                <div>
-                  <h4 className="font-display font-bold text-white text-base">Micha</h4>
-                  <p className="text-xs font-mono text-cyan-300">COMP_ENG STUDENT / DEV</p>
-                </div>
-              </div>
-
-              {/* Traits checklist */}
-              <div className="space-y-4 font-mono text-xs">
-                <div className="p-3 bg-white/5 border border-white/5 rounded-lg">
-                  <span className="text-cyan-400 font-bold">ADAPTABILITY</span>
-                  <div className="w-full bg-[#020205] h-1.5 rounded-full mt-1 overflow-hidden">
-                    <div className="bg-gradient-to-r from-cyan-400 to-purple-500 h-full w-[95%]" />
-                  </div>
-                  <p className="text-[10px] text-gray-500 mt-1">Learns framework structures within hours.</p>
-                </div>
-
-                <div className="p-3 bg-white/5 border border-white/5 rounded-lg">
-                  <span className="text-purple-400 font-bold">EMPATHY / EQ</span>
-                  <div className="w-full bg-[#020205] h-1.5 rounded-full mt-1 overflow-hidden">
-                    <div className="bg-gradient-to-r from-purple-500 to-cyan-400 h-full w-[100%]" />
-                  </div>
-                  <p className="text-[10px] text-gray-500 mt-1">Flawless translation of ideas into features.</p>
-                </div>
-
-                <div className="p-3 bg-white/5 border border-white/5 rounded-lg">
-                  <span className="text-emerald-400 font-bold">PROBLEM SOLVING</span>
-                  <div className="w-full bg-[#020205] h-1.5 rounded-full mt-1 overflow-hidden">
-                    <div className="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full w-[90%]" />
-                  </div>
-                  <p className="text-[10px] text-gray-500 mt-1">Methodical log trace & register audits.</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right Column: Timelines, Stats, and Persuasive copy */}
-          <div className="lg:col-span-7 flex flex-col gap-8">
-            
-            <p className="text-gray-300 text-base leading-relaxed font-sans max-w-2xl">
-              I am a <strong className="text-white">Web Developer</strong> passionate about building modern, user-focused web applications. With hands-on experience in React.js, .NET Core, SQL, And WordPress, I have contributed to enterprise ERP systems, launched production-ready websites, and developed personal projects like CineVerse. I enjoy transforming ideas into responsive, scalable, and intuitive digital experiences that solve real-world problems.
+        <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-[0_0_50px_rgba(34,211,238,0.08)] backdrop-blur-xl"
+          >
+            <p className="text-lg leading-8 text-slate-300">
+              I&apos;m a full-stack developer who enjoys building digital experiences that are both technically solid and genuinely pleasant to use. My work spans React, ASP.NET Core, SQL Server, WordPress, and modern UI systems, but the common thread is always the same: create something thoughtful, useful, and memorable.
             </p>
+            <p className="mt-6 text-lg leading-8 text-slate-300">
+              What motivates me most is the opportunity to keep learning while building products that solve real problems. I care about responsive design, clean architecture, and the little details that make a product feel premium without becoming overbuilt.
+            </p>
+            <p className="mt-6 text-lg leading-8 text-slate-300">
+              I especially enjoy building applications where the user experience feels effortless, whether that means a cinematic browsing flow, a school management system, or a content-forward website for a real audience.
+            </p>
+          </motion.div>
 
-            {/* Giant Stat Grid with explanatory detail overlays */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {STATS.map((stat, i) => {
-                const IconComp = stat.icon;
-                return (
-                  <div
-                    key={i}
-                    onMouseEnter={() => setHoveredStat(i)}
-                    onMouseLeave={() => setHoveredStat(null)}
-                    className="relative bg-white/5 border border-white/10 hover:border-cyan-400 p-5 rounded-2xl backdrop-blur-sm cursor-help transition-all duration-300 group shadow-md"
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <span className={`text-2xl sm:text-3xl font-display font-extrabold ${stat.color} tracking-tight`}>
-                        {stat.value}
-                      </span>
-                      <IconComp className={`w-5 h-5 ${stat.color} opacity-60 group-hover:opacity-100 transition-opacity`} />
+          <div className="space-y-4">
+            {STORY_POINTS.map((point, index) => {
+              const Icon = point.icon;
+              return (
+                <motion.div
+                  key={point.title}
+                  initial={{ opacity: 0, x: 18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: index * 0.12 }}
+                  className="rounded-[1.5rem] border border-white/10 bg-[#07111d]/80 p-5 backdrop-blur-md"
+                >
+                  <div className="mb-3 flex items-center gap-3">
+                    <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-2 text-cyan-300">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <h5 className="font-mono text-xs text-white font-medium group-hover:text-cyan-300 transition-colors">
-                      {stat.label}
-                    </h5>
-
-                    {/* Explanatory Overlay bubble on hover */}
-                    {hoveredStat === i && (
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.9, y: 10 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        className="absolute bottom-full left-0 right-0 mb-3 p-4 bg-[#0a0a1a] border border-white/15 rounded-xl text-xs font-mono text-gray-300 leading-normal z-20 shadow-2xl backdrop-blur-md"
-                      >
-                        <p className="font-bold text-white uppercase text-[10px] tracking-wide mb-1 flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full" /> Details:
-                        </p>
-                        {stat.detail}
-                      </motion.div>
-                    )}
+                    <h3 className="text-lg font-semibold text-white">{point.title}</h3>
                   </div>
-                );
-              })}
-            </div>
-
-            {/* Highlight Statements explaining core Soft/Hard skill synergy */}
-            <div className="flex flex-col gap-4 mt-2">
-              <h4 className="text-sm font-mono font-bold text-purple-400 uppercase tracking-widest">// THE SYNERGY FORMULA:</h4>
-              <div className="space-y-4">
-                {TRAITS.map((trait, i) => {
-                  const Icon = trait.icon;
-                  return (
-                    <div key={i} className="flex gap-4 p-4 rounded-xl hover:bg-white/[0.02] border border-transparent hover:border-white/5 transition-all duration-300">
-                      <div className="mt-0.5 p-2 bg-purple-500/10 rounded-lg h-fit text-purple-400">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h5 className="text-white text-sm font-semibold mb-1">{trait.title}</h5>
-                        <p className="text-gray-400 text-xs leading-relaxed">{trait.desc}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
+                  <p className="text-sm leading-7 text-slate-400">{point.description}</p>
+                </motion.div>
+              );
+            })}
           </div>
-
         </div>
-
       </div>
     </section>
   );
