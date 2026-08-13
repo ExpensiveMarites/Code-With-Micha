@@ -44,7 +44,8 @@ const SKILL_GROUPS = [
     items: [
       { name: 'Git & GitHub', detail: 'Managed version control and collaborative development across feature work and updates.' },
       { name: 'AWS', detail: 'Supported deployment and hosting tasks for production-facing websites and applications.' },
-      { name: 'WordPress', detail: 'Delivered and maintained a live institutional website with structured content and responsive layout needs.' }
+      { name: 'WordPress', detail: 'Delivered and maintained a live institutional website with structured content and responsive layout needs.' },
+      { name: 'AI-Assisted Development', detail: 'Applied AI tools to accelerate everyday coding, debugging, and architecture decisions while keeping ownership of the systems thinking' }
     ]
   }
 ];

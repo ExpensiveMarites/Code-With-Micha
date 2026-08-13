@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download } from 'lucide-react';
-import profileImage from '../assets/Profile.png';
+import { ArrowRight, Code, Cpu, Database, Download, GitBranch, Sparkles } from 'lucide-react';
+import profileImage from "../assets/Profile.png";
+
+const TECH_BADGES = [
+  { name: 'React', icon: Code, tint: 'text-cyan-300' },
+  { name: 'ASP.NET Core', icon: Cpu, tint: 'text-violet-300' },
+  { name: 'Tailwind CSS', icon: Sparkles, tint: 'text-fuchsia-300' },
+  { name: 'SQL Server', icon: Database, tint: 'text-emerald-300' },
+  { name: 'GitHub', icon: GitBranch, tint: 'text-slate-200' },
+  { name: 'JavaScript', icon: Code, tint: 'text-amber-300' }
+];
 
 export default function Hero() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -86,7 +95,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 1.2 }}
             className="max-w-2xl text-base leading-8 text-slate-300 sm:text-lg"
           >
-            I build modern web applications with React, ASP.NET Core, SQL Server, and responsive user interfaces that feel polished from the first click.
+            Full-stack developer building production systems with React, ASP.NET Core, and SQL Server and using AI tools deliberately, from architecture planning to code review, to ship faster without cutting corners.
           </motion.p>
 
           <motion.div
@@ -106,7 +115,7 @@ export default function Hero() {
               href="/michaela-resume.pdf"
               download="michaela-resume.pdf"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/10"
-            >
+            > 
               <Download className="h-4 w-4" />
               Download Resume
             </a>
@@ -127,7 +136,7 @@ export default function Hero() {
             <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-slate-900 via-slate-950 to-[#04070f] p-3">
               <img
                 src={profileImage}
-                alt="Portrait of Michaela Joyce Raquin"
+                alt="Illustration of a developer building polished web applications"
                 className="w-full rounded-[1.2rem] object-cover"
               />
             </div>
@@ -142,28 +151,7 @@ export default function Hero() {
               </div>
             </div>
           </motion.div>
-
-          {/* {TECH_BADGES.map((badge, index) => {
-            const Icon = badge.icon;
-            return (
-              <motion.div
-                key={badge.name}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: [0, -8, 0] }}
-                transition={{ duration: 3 + index * 0.4, repeat: Infinity, ease: 'easeInOut', delay: index * 0.15 }}
-                className="absolute hidden rounded-full border border-white/10 bg-[#08101b]/90 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-slate-200 shadow-[0_0_20px_rgba(34,211,238,0.12)] sm:flex"
-                style={{
-                  top: ['20%', '12%', '24%', '18%', '12%', '22%'][index],
-                  left: ['8%', '74%', '68%', '8%', '76%', '24%'][index]
-                }}
-              >
-                <div className="mr-2 flex items-center">
-                  <Icon className={`h-3.5 w-3.5 ${badge.tint}`} />
-                </div>
-                {badge.name}
-              </motion.div>
-            );
-          })} */}
+          
         </div>
       </div>
 

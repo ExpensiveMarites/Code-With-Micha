@@ -8,8 +8,8 @@ const STORY_POINTS = [
     icon: BookOpen
   },
   {
-    title: 'Driven by solving meaningful problems',
-    description: 'What keeps me going is the challenge of turning real requirements into reliable tools that help people move faster and work smarter.',
+    title: 'AI as a tool, not a shortcut',
+    description: 'AI helps me move faster through routine coding and complex problems, but the ownership of decisions, structure, and quality always stays with me.',
     icon: Compass
   },
   {
