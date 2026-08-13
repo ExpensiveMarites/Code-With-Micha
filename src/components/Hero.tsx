@@ -1,16 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code, Cpu, Database, Download, GitBranch, Sparkles } from 'lucide-react';
+import { ArrowRight, Download, } from 'lucide-react';
 import profileImage from "../assets/Profile.png";
 
-const TECH_BADGES = [
-  { name: 'React', icon: Code, tint: 'text-cyan-300' },
-  { name: 'ASP.NET Core', icon: Cpu, tint: 'text-violet-300' },
-  { name: 'Tailwind CSS', icon: Sparkles, tint: 'text-fuchsia-300' },
-  { name: 'SQL Server', icon: Database, tint: 'text-emerald-300' },
-  { name: 'GitHub', icon: GitBranch, tint: 'text-slate-200' },
-  { name: 'JavaScript', icon: Code, tint: 'text-amber-300' }
-];
 
 export default function Hero() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
