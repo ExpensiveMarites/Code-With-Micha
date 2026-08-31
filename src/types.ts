@@ -19,7 +19,7 @@ export interface ProjectItem {
   demoUrl: string;
   note?: string;
   status?: string;
-  type: 'web' | 'hardware' | 'fullstack';
+  type: 'web' | 'hardware' | 'fullstack' | 'automation';
   stats?: { label: string; value: string }[];
   overview?: string;
   highlights?: string[];

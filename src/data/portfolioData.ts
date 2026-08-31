@@ -81,6 +81,33 @@ export const PROJECTS_DATA: ProjectItem[] = [
     repoLabel: 'Private Repository',
     demoLabel: 'Internal System',
     imageAlt: 'Dashboard-style screenshot of the Elizabeth Seton School ERP system.'
+  },
+  {
+    id: 'portfolio-contact-automation',
+    title: 'Portfolio Lead Automation (Zapier + AI)',
+    description: 'An automated pipeline that captures portfolio inquiries via webhook, logs them to a CRM sheet, and drafts an AI-generated reply in real time.',
+    tech: ['React', 'TypeScript', 'REST API', 'Webhooks', 'Zapier', 'Google Sheets API', 'OpenAI', 'Slack API'],
+    bannerUrl: new URL('../assets/automation.png', import.meta.url).href,
+    githubUrl: '',
+    demoUrl: '',
+    note: 'Live on this portfolio contact form',
+    type: 'automation',
+    status: 'Live Automation',
+    stats: [
+      { label: 'Trigger', value: 'Webhook' },
+      { label: 'Steps', value: '4-Step Zap' },
+      { label: 'Role', value: 'Developer' }
+    ],
+    overview: 'Built to eliminate manual follow-up on portfolio inquiries, this project wires a React contact form directly into a multi-step automation: a REST webhook catches each submission, logs it to Google Sheets, notifies me on Slack, and uses AI to draft a ready-to-edit reply.',
+    highlights: ['Webhook-triggered REST API integration', 'Automated CRM logging via Google Sheets', 'AI-drafted reply suggestions on every inquiry', 'Real-time Slack notifications'],
+    challenge: 'Every portfolio inquiry needed a fast, personal response, but manually checking for and replying to new messages meant delays and inconsistent follow-up.',
+    solution: 'I connected the contact form to a Zapier webhook via a REST POST request, then chained automation steps to log, notify, and pre-draft a reply using AI turning a manual process into an instant pipeline.',
+    lessons: 'I learned how webhook-driven architectures connect front-end forms to multi-step backend automations, and how to design an AI prompt that produces genuinely usable output rather than generic text.',
+    impact: 'Every inquiry through this portfolio is now logged, surfaced instantly, and paired with a draft response  cutting response time from hours to minutes.',
+    role: 'Full-Stack Developer',
+    repoLabel: 'Source Available',
+    demoLabel: 'Try the Contact Form',
+    imageAlt: 'Diagram of the portfolio contact form automation pipeline: webhook, Google Sheets, Slack, and AI reply drafting.'
   }
 ];
 

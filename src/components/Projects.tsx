@@ -74,7 +74,28 @@ export default function Projects() {
 
                   <div className="flex flex-wrap gap-3">
                     {project.demoUrl ? (
-                      <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition-all duration-300 hover:bg-cyan-400">
+                      <a
+                        href={project.demoUrl}
+                        onClick={(e) => {
+                          const isAnchorLink = project.demoUrl.startsWith('#') || project.demoUrl.includes('/#');
+
+                          if (!isAnchorLink) return;
+
+                          e.preventDefault();
+                          const hash = project.demoUrl.includes('#') ? project.demoUrl.split('#')[1] : '';
+                          if (!hash) return;
+
+                          const section = document.getElementById(hash);
+                          if (section) {
+                            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          } else {
+                            window.location.hash = `#${hash}`;
+                          }
+                        }}
+                        target={project.demoUrl.startsWith('#') || project.demoUrl.includes('/#') ? undefined : '_blank'}
+                        rel={project.demoUrl.startsWith('#') || project.demoUrl.includes('/#') ? undefined : 'noopener noreferrer'}
+                        className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition-all duration-300 hover:bg-cyan-400"
+                      >
                         <ExternalLink className="h-4 w-4" />
                         {project.demoLabel || 'View Demo'}
                       </a>

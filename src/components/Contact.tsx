@@ -1,37 +1,57 @@
 import { type FormEvent, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Download, GitBranch, Link, Mail, Send } from 'lucide-react';
-import emailjs from '@emailjs/browser';
+
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [transmissionSuccess, setTransmissionSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleTransmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleTransmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!formData.name || !formData.email || !formData.message) return;
+    if (!formData.name || !formData.email || !formData.message) {
+      setErrorMessage('Please complete all required fields.');
+      return;
+    }
 
-    emailjs
-      .send(
-        'service_7mqomll',
-        'template_z5vwcee',
+    setIsSubmitting(true);
+    setErrorMessage('');
+
+    try {
+      const response = await fetch(
+        'https://hooks.zapier.com/hooks/catch/28702908/4hhwmm2/',
         {
-          from_name: formData.name,
-          from_email: formData.email,
-          message: formData.message
-        },
-        'UM28nH_IFe1rOPP62'
-      )
-      .then((result) => {
-        console.log('SUCCESS:', result.text);
-        setTransmissionSuccess(true);
-        setFormData({ name: '', email: '', message: '' });
-      })
-      .catch((error) => {
-        console.error('EMAILJS ERROR:', error);
-        alert(error?.text || 'Failed to send message');
+          method: 'POST',
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to send message.');
+      }
+
+      setTransmissionSuccess(true);
+
+      setFormData({
+        name: '',
+        email: '',
+        message: '',
       });
+    } catch (error) {
+      console.error('CONTACT FORM ERROR:', error);
+      setErrorMessage(
+        'Something went wrong. Please try again later.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -64,7 +84,9 @@ export default function Contact() {
                   <Mail className="h-4 w-4 text-cyan-300" />
                   <span>michatamado28@gmail.com</span>
                 </a>
-                <a href="/michaela-resume.html" download="michaela-resume.html" className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#07111d]/70 px-4 py-3 transition-all duration-300 hover:border-cyan-400/40 hover:text-white">
+                <a href="/michaela-resume.pdf"
+                   download="michaela-resume.pdf" 
+                   className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#07111d]/70 px-4 py-3 transition-all duration-300 hover:border-cyan-400/40 hover:text-white">
                   <Download className="h-4 w-4 text-cyan-300" />
                   <span>Download Resume</span>
                 </a>
@@ -146,9 +168,17 @@ export default function Contact() {
                       className="w-full resize-none rounded-2xl border border-white/10 bg-[#020205] px-4 py-3.5 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 focus:border-cyan-400"
                     />
                   </div>
-                  <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(34,211,238,0.35)]">
+                  {errorMessage && (
+                    <p className="text-sm text-red-400">
+                      {errorMessage}
+                    </p>
+                  )}
+                  <button 
+                    type="submit" 
+                    disabled={isSubmitting}
+                    className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(34,211,238,0.35)]">
                     <Send className="h-4 w-4" />
-                    Send Message
+                      {isSubmitting ? 'Sending...' : 'Send Message'}
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </motion.form>
