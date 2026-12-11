@@ -143,9 +143,9 @@ export function About() {
           <FadeUp className="mt-6">
             <img
               src={profile}
-              alt="Black and white portrait of Michaela Joyce Raquin"
-              width={640}
-              height={800}
+              alt="Portrait of Michaela Joyce Raquin"
+              width={720}
+              height={880}
               loading="lazy"
               className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-top"
             />

@@ -78,7 +78,7 @@ export function Hero() {
           transition={{ delay: 0.6, duration: 1 }}
           className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-mute"
         >
-          <img src={profile} alt="" className="h-9 w-9 rounded-full object-cover object-top grayscale" />
+          <img src={profile} alt="" className="h-9 w-9 rounded-full object-cover object-top" />
           {PROFILE.name} — Full-stack developer, {PROFILE.location}
         </motion.p>
 
