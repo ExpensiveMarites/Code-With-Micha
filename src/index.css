@@ -1,62 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 
-  --color-cream: #fff4e4;
-  --color-ink: #1b1a1f;
-  --color-muted: #4d4a55;
-  --color-coral: #ff6b4a;
-  --color-sun: #ffd23f;
-  --color-sky: #4f6bff;
-  --color-mint: #7fdcc0;
-  --color-pink: #ffb3d1;
-  --color-lilac: #c9b6ff;
-
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-wiggle: wiggle 3.5s ease-in-out infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @keyframes wiggle {
-    0%,
-    100% {
-      transform: rotate(-6deg);
-    }
-    50% {
-      transform: rotate(4deg);
-    }
-  }
-}
-
-/* Chunky "sticker" look: thick outline + hard offset shadow */
-@utility pop {
-  border: 2.5px solid var(--color-ink);
-  box-shadow: 5px 5px 0 var(--color-ink);
-}
-@utility pop-sm {
-  border: 2px solid var(--color-ink);
-  box-shadow: 3px 3px 0 var(--color-ink);
-}
-@utility pop-hover {
-  transition:
-    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  &:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 8px 8px 0 var(--color-ink);
-  }
-  &:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--color-ink);
-  }
+  --color-bg: #0b1016;
+  --color-panel: #111821;
+  --color-line: #1f2a36;
+  --color-text: #e6edf3;
+  --color-soft: #9aa7b4;
+  --color-dim: #64717e;
+  --color-accent: #34d399;
+  --color-accent-deep: #0f2e25;
 }
 
 html {
@@ -64,11 +19,19 @@ html {
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: var(--color-bg);
+  color: var(--color-soft);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+}
+
+/* Soft light that follows the cursor (position set from JS, desktop only). */
+.spotlight {
+  background: radial-gradient(
+    600px circle at var(--x, -1000px) var(--y, -1000px),
+    rgba(52, 211, 153, 0.07),
+    transparent 80%
+  );
 }
 
 section[id] {
@@ -76,13 +39,14 @@ section[id] {
 }
 
 ::selection {
-  background: var(--color-sun);
-  color: var(--color-ink);
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-sky);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -93,7 +57,6 @@ section[id] {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

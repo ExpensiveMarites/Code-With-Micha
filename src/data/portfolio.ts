@@ -232,7 +232,7 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     id: "website",
-    label: "A website",
+    label: "Websites",
     emoji: "🌐",
     color: "bg-sun",
     headline: "Websites that look sharp on every screen",
@@ -250,7 +250,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "webapp",
-    label: "A web app or portal",
+    label: "Web apps & portals",
     emoji: "🧩",
     color: "bg-coral",
     headline: "Web apps with logins, payments and real workflows",
@@ -268,7 +268,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "system",
-    label: "An internal system",
+    label: "Internal systems",
     emoji: "📊",
     color: "bg-mint",
     headline: "Internal systems and reports your staff can rely on",
@@ -286,7 +286,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "automation",
-    label: "An automation",
+    label: "Automation & AI",
     emoji: "⚡",
     color: "bg-lilac",
     headline: "Automations that do the boring work for you",
@@ -304,7 +304,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "frontend",
-    label: "A slick front-end",
+    label: "Front-end development",
     emoji: "✨",
     color: "bg-pink",
     headline: "Interfaces people enjoy using",

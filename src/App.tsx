@@ -1,54 +1,63 @@
-import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-import Services from "./components/Services";
-import Work from "./components/Work";
-import { About, Experience, Process, Skills, Stats } from "./components/Sections";
+import { useEffect, useRef, useState } from "react";
+import Sidebar from "./components/Sidebar";
+import { About, Experience, Services } from "./components/Content";
+import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import { PROFILE } from "./data/portfolio";
-import { GitHubIcon, LinkedInIcon } from "./components/ui";
 
 export default function App() {
+  const [need, setNeed] = useState<string | null>(null);
+  const spot = useRef<HTMLDivElement>(null);
+
+  // Cursor spotlight (desktop pointers only). Updates a CSS variable, so React doesn't re-render.
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    let frame = 0;
+    const onMove = (e: MouseEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        spot.current?.style.setProperty("--x", `${e.clientX}px`);
+        spot.current?.style.setProperty("--y", `${e.clientY}px`);
+      });
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("mousemove", onMove);
+    };
+  }, []);
+
+  const pickService = (id: string) => {
+    setNeed(id);
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <>
+    <div id="top" className="relative">
+      <div ref={spot} aria-hidden="true" className="spotlight pointer-events-none fixed inset-0 z-30 hidden lg:block" />
       <a
-        href="#services"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-cream"
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
       >
         Skip to content
       </a>
-      <Nav />
-      <main>
-        <Hero />
-        <Stats />
-        <Services />
-        <Work />
-        <Process />
-        <Experience />
-        <Skills />
-        <About />
-        <Contact />
-      </main>
-      <footer className="border-t-[2.5px] border-ink bg-ink px-5 py-10 text-cream md:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-display text-2xl font-extrabold">{PROFILE.brand} ✦</p>
-            <p className="mt-1 text-sm text-cream/70">
-              © {new Date().getFullYear()} {PROFILE.name}. Designed & built by me with React + Tailwind.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid h-11 w-11 place-items-center rounded-full border-2 border-cream transition-transform hover:-rotate-12 hover:bg-cream hover:text-ink">
-              <GitHubIcon />
-            </a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-11 w-11 place-items-center rounded-full border-2 border-cream transition-transform hover:rotate-12 hover:bg-cream hover:text-ink">
-              <LinkedInIcon />
-            </a>
-            <a href="#top" className="rounded-full border-2 border-cream px-4 py-2 text-sm font-bold transition-colors hover:bg-sun hover:text-ink">
-              Back to top ↑
-            </a>
-          </div>
+
+      <div className="mx-auto min-h-screen max-w-7xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
+        <div className="lg:flex lg:justify-between lg:gap-8">
+          <Sidebar />
+          <main id="content" className="pt-20 lg:w-[52%] lg:py-24">
+            <About />
+            <Services onPick={pickService} />
+            <Projects />
+            <Experience />
+            <Contact need={need} setNeed={setNeed} />
+            <footer className="max-w-md pb-16 text-sm text-dim sm:pb-0">
+              Designed and built by {PROFILE.name} with React, TypeScript and Tailwind CSS. Inspired by the
+              classic two-column developer portfolio layout.
+            </footer>
+          </main>
         </div>
-      </footer>
-    </>
+      </div>
+    </div>
   );
 }
