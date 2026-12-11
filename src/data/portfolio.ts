@@ -34,13 +34,17 @@ export type Project = {
   outcome: string;
   links: { label: string; url: string }[];
   note?: string;
+  /** Background color of the project's full-screen section. */
   color: string;
+  /** Which 3D object shows the project. */
+  device: "laptop" | "phone" | "flow";
 };
 
 export const PROJECTS: Project[] = [
   {
     id: "parent-portal",
-    color: "bg-sun",
+    color: "#0f5b46",
+    device: "laptop",
     title: "AfterSchool Parent Portal",
     category: "Full-stack · Personal project",
     summary:
@@ -67,7 +71,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "erp",
-    color: "bg-mint",
+    color: "#1e3a9a",
+    device: "laptop",
     title: "Elizabeth Seton School ERP",
     category: "Full-stack · Internship",
     summary:
@@ -93,7 +98,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "cineverse",
-    color: "bg-coral",
+    color: "#6e1212",
+    device: "laptop",
     title: "CineVerse",
     category: "Frontend · Personal project",
     summary:
@@ -120,7 +126,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "school-website",
-    color: "bg-lilac",
+    color: "#8a5d10",
+    device: "phone",
     title: "Elizabeth Seton School Website",
     category: "WordPress · Internship",
     summary:
@@ -144,7 +151,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "automation",
-    color: "bg-pink",
+    color: "#2a2a2e",
+    device: "flow",
     title: "Portfolio Inquiry Automation",
     category: "Automation · Live on this site",
     summary:

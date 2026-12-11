@@ -2,9 +2,13 @@
 
 Personal portfolio of **Michaela Joyce Raquin**, a full-stack developer from Cavite, Philippines.
 
-A dark, two-column developer portfolio (sticky intro and navigation on the left, scrolling content on the right) built with React, TypeScript, Vite, Tailwind CSS v4 and Framer Motion.
+A creative, dark portfolio with live 3D, built with React, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Three.js (React Three Fiber + drei) and Lenis smooth scrolling.
 
-Sections: About (with stats and skills), What I offer (expandable services with a "Start this project" button), Projects (with case-study pop-ups), Experience, and Contact.
+- **Hero:** animated headline and a 3D laptop that follows the mouse and cycles through project screenshots.
+- **Projects:** one full-screen colored section per project with a giant sliding title, a 3D device (laptop, phone, or a node graph for the automation) and a spinning "View case study" stamp that opens a full case study.
+- **Services, About (with experience and stats) and Contact.**
+
+All 3D runs in one shared canvas (`src/three/`), loaded after the page. Visitors without WebGL or with reduced motion turned on see static images instead.
 
 ## Run locally
 
@@ -29,7 +33,7 @@ All text lives in one file: `src/data/portfolio.ts`.
 - `SKILLS`: grouped skill lists
 - `PRINCIPLES`: the three points in the About section
 
-Project screenshots are in `src/assets/` as WebP files. The résumé PDF is in `public/`.
+Each project also has a `color` (its section background) and a `device` (`laptop`, `phone` or `flow`). Project screenshots are in `src/assets/` as WebP files and are used as the 3D screens. The résumé PDF is in `public/`.
 
 ## Contact form
 
