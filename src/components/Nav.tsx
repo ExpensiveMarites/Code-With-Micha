@@ -1,107 +1,90 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { PROFILE } from "../data/portfolio";
 
 const LINKS = [
+  { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
+  { href: "#process", label: "Process" },
   { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
   { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open
-          ? "border-b border-line bg-paper/85 backdrop-blur-md"
-          : "border-b border-transparent"
-      }`}
-    >
-      <div className="px-5 md:px-8">
-        <nav
-          aria-label="Main"
-          className="mx-auto flex h-16 max-w-6xl items-center justify-between"
+    <header className="fixed inset-x-0 top-3 z-50 px-3 md:top-5 md:px-6">
+      <nav
+        aria-label="Main"
+        className="pop mx-auto flex max-w-6xl items-center justify-between rounded-full bg-cream py-2 pl-2 pr-2 md:pl-3"
+      >
+        <a href="#top" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-coral font-display text-lg font-extrabold">
+            M
+          </span>
+          <span className="font-display text-lg font-extrabold tracking-tight">
+            {PROFILE.brand}
+          </span>
+        </a>
+
+        <ul className="hidden items-center gap-1 md:flex">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className="rounded-full px-4 py-2 text-[15px] font-medium transition-colors hover:bg-sun"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#contact"
+          className="pop-sm pop-hover hidden rounded-full bg-sky px-5 py-2.5 text-[15px] font-bold text-white md:inline-flex"
         >
-          <a
-            href="#top"
-            className="flex items-center gap-2.5"
-            onClick={() => setOpen(false)}
-          >
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent font-serif text-lg italic text-paper">
-              m
-            </span>
-            <span className="font-display text-[15px] font-semibold tracking-tight">
-              {PROFILE.brand}
-            </span>
-          </a>
+          Let&apos;s talk ✦
+        </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="text-sm text-muted transition-colors hover:text-ink"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href={PROFILE.resume}
-            download
-            className="hidden rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-85 md:inline-flex"
-          >
-            Résumé
-          </a>
-
-          <button
-            type="button"
-            className="-mr-2 rounded-lg p-2 md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </nav>
-      </div>
+        <button
+          type="button"
+          className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-sun md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
 
       {open && (
-        <div className="border-t border-line px-5 pb-6 pt-2 md:hidden">
-          <ul className="flex flex-col">
-            {LINKS.map((l) => (
+        <div className="pop mx-auto mt-3 max-w-6xl rounded-3xl bg-cream p-3 md:hidden">
+          <ul className="grid grid-cols-2 gap-2">
+            {[...LINKS, { href: "#contact", label: "Contact" }].map((l, i) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-line py-3.5 text-base"
+                  className={`block rounded-2xl border-2 border-ink px-4 py-3 font-display text-lg font-bold ${
+                    ["bg-sun", "bg-mint", "bg-pink", "bg-lilac", "bg-coral", "bg-cream"][i]
+                  }`}
                 >
                   {l.label}
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href={PROFILE.resume}
+                download
+                className="block rounded-2xl border-2 border-ink bg-sky px-4 py-3 font-display text-lg font-bold text-white"
+              >
+                Résumé ↓
+              </a>
+            </li>
           </ul>
-          <a
-            href={PROFILE.resume}
-            download
-            className="mt-5 inline-flex rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper"
-          >
-            Download résumé
-          </a>
         </div>
       )}
     </header>

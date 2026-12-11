@@ -14,9 +14,9 @@ export const PROFILE = {
   github: "https://github.com/ExpensiveMarites",
   linkedin: "https://www.linkedin.com/in/micha-tamado-6481522b9/",
   resume: "/michaela-resume.pdf",
-  available: "Open to full-time and freelance roles",
+  available: "Available for freelance & full-time work",
   intro:
-    "I build web applications end to end, from React interfaces to ASP.NET Core APIs and SQL databases. I care about software that is clear to use and easy to maintain.",
+    "I design and build websites, web apps and automations that make your work easier, from the first sketch to launch day. React, ASP.NET Core, SQL and a lot of care for the details.",
 };
 
 export type Project = {
@@ -34,11 +34,13 @@ export type Project = {
   outcome: string;
   links: { label: string; url: string }[];
   note?: string;
+  color: string;
 };
 
 export const PROJECTS: Project[] = [
   {
     id: "parent-portal",
+    color: "bg-sun",
     title: "AfterSchool Parent Portal",
     category: "Full-stack · Personal project",
     summary:
@@ -65,6 +67,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "erp",
+    color: "bg-mint",
     title: "Elizabeth Seton School ERP",
     category: "Full-stack · Internship",
     summary:
@@ -90,6 +93,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "cineverse",
+    color: "bg-coral",
     title: "CineVerse",
     category: "Frontend · Personal project",
     summary:
@@ -116,6 +120,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "school-website",
+    color: "bg-lilac",
     title: "Elizabeth Seton School Website",
     category: "WordPress · Internship",
     summary:
@@ -139,6 +144,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "automation",
+    color: "bg-pink",
     title: "Portfolio Inquiry Automation",
     category: "Automation · Live on this site",
     summary:
@@ -189,10 +195,10 @@ export const EXPERIENCE = [
 ];
 
 export const SKILLS = [
-  { group: "Frontend", items: ["React", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "Framer Motion", "HTML5 & CSS"] },
-  { group: "Backend", items: ["ASP.NET Core", "C#", "REST APIs", "TanStack Start", "Stripe"] },
-  { group: "Data", items: ["SQL Server", "PostgreSQL", "Supabase", "LINQ", "RDLC Reports"] },
-  { group: "Tools & Cloud", items: ["Git & GitHub", "AWS EC2", "Ubuntu Server", "WordPress", "Zapier", "AI-assisted development"] },
+  { group: "Frontend", color: "bg-coral", items: ["React", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "Framer Motion", "HTML5 & CSS"] },
+  { group: "Backend", color: "bg-sky text-white", items: ["ASP.NET Core", "C#", "REST APIs", "TanStack Start", "Stripe"] },
+  { group: "Data", color: "bg-mint", items: ["SQL Server", "PostgreSQL", "Supabase", "LINQ", "RDLC Reports"] },
+  { group: "Tools & Cloud", color: "bg-sun", items: ["Git & GitHub", "AWS EC2", "Ubuntu Server", "WordPress", "Zapier", "AI-assisted development"] },
 ];
 
 export const PRINCIPLES = [
@@ -207,5 +213,141 @@ export const PRINCIPLES = [
   {
     title: "AI as a tool",
     text: "AI speeds up routine work and debugging, but decisions about structure and quality stay with me.",
+  },
+];
+
+export type Service = {
+  id: string;
+  label: string;
+  emoji: string;
+  color: string;
+  headline: string;
+  pitch: string;
+  forWho: string;
+  deliverables: string[];
+  stack: string[];
+  proofId: string;
+};
+
+export const SERVICES: Service[] = [
+  {
+    id: "website",
+    label: "A website",
+    emoji: "🌐",
+    color: "bg-sun",
+    headline: "Websites that look sharp on every screen",
+    pitch:
+      "A fast, responsive website for your school, business or brand: clear content, mobile-first layout, and set up so you can update it yourself.",
+    forWho: "Schools, small businesses, organisations and personal brands.",
+    deliverables: [
+      "Custom React site or WordPress + Elementor build",
+      "Mobile-first, cross-browser tested",
+      "Hosting, domain and DNS set up for you",
+      "Easy-to-edit content and a handover walkthrough",
+    ],
+    stack: ["WordPress", "Elementor", "React", "AWS", "Hostinger"],
+    proofId: "school-website",
+  },
+  {
+    id: "webapp",
+    label: "A web app or portal",
+    emoji: "🧩",
+    color: "bg-coral",
+    headline: "Web apps with logins, payments and real workflows",
+    pitch:
+      "Portals and platforms where your users sign in, book, register or pay, with an admin side for your team to run things day to day.",
+    forWho: "Startups, schools and businesses replacing spreadsheets or manual forms.",
+    deliverables: [
+      "User accounts with role-based access",
+      "Online payments with Stripe",
+      "Admin dashboard to manage data",
+      "Secure database design (PostgreSQL / SQL Server)",
+    ],
+    stack: ["React", "TypeScript", "Supabase", "Stripe", "ASP.NET Core", "SQL Server"],
+    proofId: "parent-portal",
+  },
+  {
+    id: "system",
+    label: "An internal system",
+    emoji: "📊",
+    color: "bg-mint",
+    headline: "Internal systems and reports your staff can rely on",
+    pitch:
+      "Modules, dashboards and reports that connect departments and cut manual work, built to fit the system you already have.",
+    forWho: "Teams with existing systems that need new modules or cleaner data flows.",
+    deliverables: [
+      "REST APIs in ASP.NET Core",
+      "SQL / LINQ queries tuned to your data",
+      "Reusable React UI for module screens",
+      "Automated reports (RDLC / PDF exports)",
+    ],
+    stack: ["ASP.NET Core", "C#", "SQL Server", "LINQ", "React", "RDLC"],
+    proofId: "erp",
+  },
+  {
+    id: "automation",
+    label: "An automation",
+    emoji: "⚡",
+    color: "bg-lilac",
+    headline: "Automations that do the boring work for you",
+    pitch:
+      "Connect your forms, spreadsheets, email and AI so inquiries, leads and data move on their own, with no copy-pasting.",
+    forWho: "Freelancers and small teams drowning in repetitive admin.",
+    deliverables: [
+      "Form → webhook → spreadsheet pipelines",
+      "Instant email or chat notifications",
+      "AI-drafted replies and summaries",
+      "Documentation so you know how it works",
+    ],
+    stack: ["Zapier", "Webhooks", "Google Sheets", "AI", "REST APIs"],
+    proofId: "automation",
+  },
+  {
+    id: "frontend",
+    label: "A slick front-end",
+    emoji: "✨",
+    color: "bg-pink",
+    headline: "Interfaces people enjoy using",
+    pitch:
+      "Turn your idea or design into a polished React interface with smooth motion, reusable components and live API data.",
+    forWho: "Founders and teams who need a UI that feels premium.",
+    deliverables: [
+      "Pixel-careful React + Tailwind components",
+      "Subtle, performant animations",
+      "API integration and loading states",
+      "Responsive from phone to desktop",
+    ],
+    stack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    proofId: "cineverse",
+  },
+];
+
+export const STATS = [
+  { value: "5", label: "projects shipped", color: "bg-sun" },
+  { value: "3", label: "school departments served by the ERP", color: "bg-mint" },
+  { value: "6+", label: "website pages rebuilt mobile-first", color: "bg-pink" },
+  { value: "Hrs → min", label: "inquiry response time after automating", color: "bg-lilac" },
+];
+
+export const PROCESS = [
+  {
+    step: "Chat",
+    text: "We talk about your goals, users and timeline. I ask a lot of questions so nothing gets missed.",
+    color: "bg-sun",
+  },
+  {
+    step: "Plan",
+    text: "I map out the pages, features and tech, then share a clear scope before any code is written.",
+    color: "bg-mint",
+  },
+  {
+    step: "Build",
+    text: "I build in small steps and share progress links, so you can give feedback early.",
+    color: "bg-coral",
+  },
+  {
+    step: "Launch",
+    text: "I test on real devices, deploy it, and walk you through everything so you can take it from there.",
+    color: "bg-lilac",
   },
 ];
