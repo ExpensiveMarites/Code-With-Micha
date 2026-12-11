@@ -1,6 +1,0 @@
-{
-  "name": "Computer Engineering Portfolio",
-  "description": "An immersive, highly interactive, and cinematic 3D-feeling portfolio showcasing Computer Engineering projects, custom interactive UI, and technical skill visualizations.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

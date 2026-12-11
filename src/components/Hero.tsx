@@ -1,169 +1,116 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
-import profileImage from "../assets/Profile.png";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDownRight, Download, MapPin } from "lucide-react";
+import profile from "../assets/profile.webp";
+import { PROFILE } from "../data/portfolio";
+import { GitHubIcon, LinkedInIcon } from "./ui";
 
 export default function Hero() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const containerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect();
-        setMousePos({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-        });
-      }
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  const handleCtaClick = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  const reduce = useReducedMotion();
+  const fade = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.6, delay, ease: "easeOut" as const },
+        };
 
   return (
-    <section
-      id="hero"
-      ref={containerRef}
-      className="relative min-h-screen w-full flex items-center justify-center pt-24 pb-20 px-4 md:px-8 overflow-hidden bg-mesh-grid"
-    >
-      <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-300 z-0"
-        style={{
-          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(139, 92, 246, 0.16), rgba(6, 182, 212, 0.10) 40%, transparent 80%)`,
-        }}
-      />
-
-      <div className="absolute top-1/4 left-1/4 w-[40vw] h-[40vw] rounded-full bg-indigo-500/10 blur-[130px] animate-pulse pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[40vw] h-[40vw] rounded-full bg-purple-500/10 blur-[150px] animate-pulse pointer-events-none" />
-
-      <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10 relative">
-        <div className="lg:col-span-7 flex flex-col items-start gap-6 text-left">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1"
+    <section id="top" className="px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <motion.p
+            {...fade(0)}
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium text-muted"
           >
-            <span className="h-2 w-2 rounded-full bg-cyan-400" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-cyan-300">
-              Available for full-time & freelance opportunities
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-          </motion.div>
+            {PROFILE.available}
+          </motion.p>
 
-          <div className="flex flex-col gap-3">
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.9 }}
-              className="font-mono text-xs uppercase tracking-[0.35em] text-cyan-400"
-            >
-              Code With Micha
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.05, ease: "easeOut" }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[5.2rem] font-display font-extrabold tracking-[-0.025em] text-white leading-[0.9]"
-            >
-              Michela
-              <br />
-              <span className="bg-gradient-to-r from-cyan-400 via-indigo-400 to-fuchsia-500 bg-clip-text text-transparent">
-                Joyce Raquin
-              </span>
-            </motion.h1>
-          </div>
+          <motion.h1
+            {...fade(0.08)}
+            className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl"
+          >
+            Hi, I&apos;m Micha.
+            <br />
+            <span className="font-serif text-[1.08em] font-normal italic text-accent">
+              Full-stack
+            </span>{" "}
+            developer.
+          </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.2 }}
-            className="max-w-2xl text-base leading-8 text-slate-300 sm:text-lg"
+            {...fade(0.16)}
+            className="mt-6 max-w-xl text-lg leading-relaxed text-muted"
           >
-            Full-stack developer building production systems with React, ASP.NET
-            Core, and SQL Server and using AI tools deliberately, from
-            architecture planning to code review, to ship faster without cutting
-            corners.
+            {PROFILE.intro}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.35 }}
-            className="flex flex-wrap items-center gap-4"
+            {...fade(0.24)}
+            className="mt-9 flex flex-wrap items-center gap-3"
           >
-            <button
-              onClick={() => handleCtaClick("projects")}
-              className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_0_25px_rgba(34,211,238,0.35)]"
-            >
-              View Projects
-              <ArrowRight className="h-4 w-4" />
-            </button>
             <a
-              href="/michaela-resume.pdf"
-              download="michaela-resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/10"
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+            >
+              See my work
+              <ArrowDownRight className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.resume}
+              download
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-sm font-medium transition-colors hover:border-ink"
             >
               <Download className="h-4 w-4" />
-              Download Resume
+              Résumé
             </a>
+            <div className="ml-1 flex items-center gap-1">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="rounded-full p-2.5 text-muted transition-colors hover:text-ink"
+              >
+                <GitHubIcon />
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="rounded-full p-2.5 text-muted transition-colors hover:text-ink"
+              >
+                <LinkedInIcon />
+              </a>
+            </div>
           </motion.div>
         </div>
 
-        <div className="lg:col-span-5 relative flex min-h-[470px] items-center justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.25 }}
-            className="relative w-full max-w-[440px] rounded-[2rem] border border-white/10 bg-[#07111d]/80 p-4 shadow-[0_0_60px_rgba(34,211,238,0.15)] backdrop-blur-xl"
-          >
-            <div className="mb-4 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[10px] uppercase tracking-[0.3em] text-slate-400">
-              <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
-              <span>Developer portrait & stack snapshot</span>
-            </div>
-            <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-slate-900 via-slate-950 to-[#04070f] p-3">
+        <motion.div {...fade(0.2)} className="md:col-span-5">
+          <figure className="mx-auto max-w-[300px] md:max-w-sm">
+            <div className="overflow-hidden rounded-[2rem] border border-line bg-card">
               <img
-                src={profileImage}
-                alt="Illustration of a developer building polished web applications"
-                className="w-full rounded-[1.2rem] object-cover"
+                src={profile}
+                alt="Portrait of Michaela Joyce Raquin"
+                width={800}
+                height={800}
+                className="aspect-square w-full object-cover"
               />
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-cyan-500/15 bg-cyan-500/10 p-3">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-cyan-300">
-                  Focus
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">
-                  Modern full-stack products
-                </p>
-              </div>
-              <div className="rounded-2xl border border-fuchsia-500/15 bg-fuchsia-500/10 p-3">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-fuchsia-300">
-                  Approach
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">
-                  Thoughtful UI & scalable code
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 overflow-hidden">
-        <svg
-          viewBox="0 0 1440 320"
-          preserveAspectRatio="none"
-          className="h-full w-full fill-[#020205]"
-        >
-          <path d="M0,192L80,186.7C160,181,320,171,480,181.3C640,192,800,224,960,229.3C1120,235,1280,213,1360,202.7L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z" />
-        </svg>
+            <figcaption className="mt-4 flex items-center justify-between text-sm text-muted">
+              <span className="font-medium text-ink">{PROFILE.name}</span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5" />
+                Cavite, PH
+              </span>
+            </figcaption>
+          </figure>
+        </motion.div>
       </div>
     </section>
   );
