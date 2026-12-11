@@ -144,8 +144,8 @@ export function About() {
             <img
               src={profile}
               alt="Portrait of Michaela Joyce Raquin"
-              width={720}
-              height={880}
+              width={800}
+              height={1000}
               loading="lazy"
               className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-top"
             />
