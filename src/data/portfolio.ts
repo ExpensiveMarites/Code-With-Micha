@@ -359,3 +359,21 @@ export const PROCESS = [
     color: "bg-lilac",
   },
 ];
+
+/** Things Micha loves outside of code (used for the snacks on the desk). */
+export const FUN = [
+  { emoji: "🎮", title: "Gamer", text: "Games taught me to keep trying until the level is cleared. Debugging works the same way." },
+  { emoji: "📚", title: "Reader", text: "I always have a book on the go. Reading keeps my writing clear, including my code comments." },
+  { emoji: "🍜", title: "Foodie", text: "Good food fuels good code. Ask me for food spots around Cavite." },
+];
+
+export type SectionId = "projects" | "about" | "skills" | "quests" | "contact" | "fun";
+
+export const SECTIONS: { id: SectionId; label: string; object: string }[] = [
+  { id: "projects", label: "Projects", object: "Laptop" },
+  { id: "about", label: "About me", object: "Photo frame" },
+  { id: "skills", label: "Skills & experience", object: "Bookshelf" },
+  { id: "quests", label: "Services", object: "Game controller" },
+  { id: "contact", label: "Contact", object: "Phone" },
+  { id: "fun", label: "Fun facts", object: "Milk tea" },
+];

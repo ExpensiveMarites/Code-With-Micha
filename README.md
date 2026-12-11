@@ -2,13 +2,22 @@
 
 Personal portfolio of **Michaela Joyce Raquin**, a full-stack developer from Cavite, Philippines.
 
-A creative, dark portfolio with live 3D, built with React, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Three.js (React Three Fiber + drei) and Lenis smooth scrolling.
+An interactive 3D room you can explore, built with React, TypeScript, Vite, Tailwind CSS v4, Framer Motion and Three.js (React Three Fiber + drei). Everything in the room is made from code: no 3D model files.
 
-- **Hero:** animated headline and a 3D laptop that follows the mouse and cycles through project screenshots.
-- **Projects:** one full-screen colored section per project with a giant sliding title, a 3D device (laptop, phone, or a node graph for the automation) and a spinning "View case study" stamp that opens a full case study.
-- **Services, About (with experience and stats) and Contact.**
+Click the objects (or use the Menu):
 
-All 3D runs in one shared canvas (`src/three/`), loaded after the page. Visitors without WebGL or with reduced motion turned on see static images instead.
+| Object | Opens |
+| --- | --- |
+| Laptop (shows real project screenshots) | Projects + case studies |
+| Photo frame | About me |
+| Bookshelf | Skills & experience |
+| Game controller | Services, as a "choose your quest" menu |
+| Phone | Contact form |
+| Milk tea & donut | Fun facts |
+
+There's a day/night switch (it starts in night mode after 6 pm), drag-to-look-around, and a mobile layout with a bottom sheet. Visitors without WebGL or with reduced motion get the same content through the menu.
+
+Code lives in `src/room/` (3D scene and objects) and `src/components/Panels.tsx` (the content panels).
 
 ## Run locally
 
@@ -28,6 +37,7 @@ All text lives in one file: `src/data/portfolio.ts`.
 - `SERVICES`: what you offer, deliverables, tools, and which project proves it
 - `STATS`: the four highlight numbers in the About section
 - `PROCESS`: the four steps of working together
+- `FUN`: the fun facts behind the snacks on the desk
 - `PROJECTS`: project cards and case-study details
 - `EXPERIENCE`: work, education and certifications
 - `SKILLS`: grouped skill lists
