@@ -14,7 +14,7 @@ export const PROFILE = {
   location: 'Cavite, Philippines',
   email: 'michatamado28@gmail.com',
   github: 'https://github.com/ExpensiveMarites',
-  linkedin: 'https://www.linkedin.com/in/micha-tamado-6481522b9/',
+  linkedin: 'https://www.linkedin.com/in/michaela-raquin/',
   resume: '/michaela-resume.pdf',
   available: 'Available for full-time and freelance work',
 };

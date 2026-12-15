@@ -31,4 +31,4 @@ The projects, experience and skills are all in `src/data/portfolioData.ts`.
 
 ## Contact
 
-Michaela Joyce Raquin: [email](mailto:michatamado28@gmail.com) or [LinkedIn](https://www.linkedin.com/in/micha-tamado-6481522b9/)
+Michaela Joyce Raquin: [email](mailto:michatamado28@gmail.com) or [LinkedIn](https://www.linkedin.com/in/michaela-raquin/)
