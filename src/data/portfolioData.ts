@@ -1,236 +1,170 @@
-import type { ProjectItem } from "../types";
+import type { ProjectItem } from '../types';
+import portalDashboard from '../assets/parent-portal-dashboard.webp';
+import portalClasses from '../assets/parent-portal-classes.webp';
+import portalChildren from '../assets/parent-portal-children.webp';
+import cineverseHome from '../assets/cineverse-home.webp';
+import cineverseDetails from '../assets/cineverse-details.webp';
+import cineverseGenres from '../assets/cineverse-genres.webp';
+import cineverseTv from '../assets/cineverse-tv.webp';
+import erp from '../assets/erp.webp';
+import schoolWebsite from '../assets/school-website.webp';
 
+export const PROFILE = {
+  name: 'Michaela Joyce Raquin',
+  location: 'Cavite, Philippines',
+  email: 'michatamado28@gmail.com',
+  github: 'https://github.com/ExpensiveMarites',
+  linkedin: 'https://www.linkedin.com/in/micha-tamado-6481522b9/',
+  resume: '/michaela-resume.pdf',
+  available: 'Available for full-time and freelance work',
+};
+
+/** Shown in this order, so keep the strongest project first. */
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: "movie-streaming",
-    title: "CineVerse: Immersive Streaming Platform",
-    description:
-      "A polished streaming experience designed to feel as smooth as the content it showcases, blending cinematic browsing, responsive layouts, and playful motion systems.",
-    tech: ["React", "Framer Motion", "Tailwind CSS", "TMDB API", "TypeScript"],
-    bannerUrl: new URL("../assets/Cineverse.png", import.meta.url).href,
-    githubUrl: "https://github.com/ExpensiveMarites/CineVerse",
-    demoUrl: "https://cine-verse-ebon.vercel.app/",
-    type: "web",
-    status: "Featured Projects",
-    stats: [
-      { label: "Focus", value: "UI/UX" },
-      { label: "Stack", value: "React" },
-      { label: "Outcome", value: "Polished" },
-    ],
-    overview:
-      "CineVerse is my most ambitious front-end project so far, focused on transforming a movie discovery experience into a premium, immersive interface that feels editorial and intuitive.",
+    id: 'parent-portal',
+    title: 'AfterSchool Parent Portal',
+    shortTitle: 'Parent Portal',
+    kind: 'Personal project',
+    role: 'Full-stack developer',
+    summary:
+      'Parents find classes, register their children and pay online. Admins manage classes, schedules, attendance, discounts and refunds.',
     highlights: [
-      "Responsive browsing experience",
-      "Animated content discovery flow",
-      "API-backed movie detail system",
+      'Stripe payments with discount codes, and automatic refunds when an admin approves a cancellation',
+      'No overbooking: a spot is held for 30 minutes during payment, and full classes have a waitlist',
+      'Live notifications for payments, refunds, open spots and schedule changes',
+      'Family calendar that adds sessions to Apple, Outlook or Google Calendar',
+      'Private by design: access rules on all 12 database tables, and 54 automated tests',
+    ],
+    tech: ['React', 'TypeScript', 'TanStack Start', 'Supabase', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'Vitest'],
+    images: [
+      { src: portalDashboard, alt: 'Parent dashboard with registrations and schedule' },
+      { src: portalClasses, alt: 'Class catalog' },
+      { src: portalChildren, alt: 'My children page' },
     ],
     challenge:
-      "The main challenge was balancing visual richness with performance while keeping the experience lightweight and accessible.",
+      'Two parents can try to pay for the last spot at the same moment, and no parent should ever see another family’s data.',
     solution:
-      "I built a modular React interface with layered animations, optimized image handling, and a clear information hierarchy that makes browsing effortless.",
+      'The server locks the class while it checks capacity, then opens Stripe Checkout. A spot is confirmed only after Stripe’s signed webhook and the amount are verified. Row-level security in PostgreSQL keeps each family’s records separate.',
     lessons:
-      "This project strengthened my instincts for creating memorable interfaces that still feel practical for real users.",
-    impact:
-      "The experience now communicates both aesthetic quality and technical discipline, which is exactly what I want recruiters to see in my work.",
-    role: "Frontend Developer & Product Designer",
-    repoLabel: "GitHub Repository",
-    demoLabel: "Live Demo",
-    imageAlt:
-      "Browser mockup of the CineVerse streaming application interface.",
+      'How to handle payment webhooks safely, and how to enforce permissions in the database instead of trusting the browser.',
+    githubUrl: 'https://github.com/ExpensiveMarites/Parent-Registration-System-With-Stripe',
   },
   {
-    id: "elizabeth-seton-website",
-    title: "Elizabeth Seton School Website",
-    description:
-      "A responsive institutional website rebuilt with a stronger content structure, cleaner messaging, and a mobile-first presentation that improved user clarity.",
-    tech: ["WordPress", "Elementor", "AWS EC2", "Ubuntu", "Hostinger"],
-    bannerUrl: new URL("../assets/WP.jpg", import.meta.url).href,
-    githubUrl: "",
-    demoUrl: "https://ess-test.shop/",
-    note: "Private institutional project",
-    type: "web",
-    status: "Client Website",
-    stats: [
-      { label: "Platform", value: "WordPress" },
-      { label: "Hosting", value: "AWS" },
-      { label: "Focus", value: "Responsive" },
-    ],
-    overview:
-      "This project focused on making a school website feel more welcoming, easier to navigate, and more consistent across devices.",
+    id: 'cineverse',
+    title: 'CineVerse',
+    shortTitle: 'CineVerse',
+    kind: 'Personal project',
+    role: 'Designer and front-end developer',
+    summary:
+      'A movie and TV discovery app with trailers, detailed filters, and favorites and watch history that follow you across devices.',
     highlights: [
-      "Clean content hierarchy",
-      "Mobile-friendly layout updates",
-      "Improved presentation for school communication",
+      '3D poster carousel that works by swipe, keyboard or click',
+      'Filters for release date, language, length and rating, saved in the link so any page can be shared',
+      'Top 10 this week, Continue watching, and one search for movies and TV',
+      'Google or email-link sign-in, with no passwords to store',
     ],
-    challenge:
-      "The website needed to remain approachable for a broad audience while also supporting institutional information clearly.",
+    tech: ['React', 'React Router', 'JavaScript', 'Tailwind CSS', 'Framer Motion', 'Supabase', 'TMDB API', 'Vercel'],
+    images: [
+      { src: cineverseHome, alt: 'CineVerse home page on desktop and phone' },
+      { src: cineverseDetails, alt: 'Movie details popup' },
+      { src: cineverseGenres, alt: 'Genre page with filters' },
+      { src: cineverseTv, alt: 'Trending TV shows' },
+    ],
+    challenge: 'Every movie request needs a secret API key, and an image-heavy page still has to feel fast.',
     solution:
-      "I structured the content intentionally, simplified the layout, and tuned the experience for fast browsing on different screens.",
-    lessons:
-      "This project sharpened my ability to turn functional requirements into polished, user-centered digital experiences.",
-    impact:
-      "The result is a more professional web presence that better serves students, parents, and staff.",
-    role: "Frontend Developer & Content Experience Builder",
-    repoLabel: "Private Repository",
-    demoLabel: "View Website",
-    imageAlt: "Screenshot of the Elizabeth Seton School WordPress website.",
+      'A serverless function adds the key on the server and lets responses be cached for an hour. Favorites and watch history save in the browser first, then sync to Supabase, where each person can only reach their own data.',
+    lessons: 'How to keep secrets out of the browser, and how to merge local data into an account when someone signs in.',
+    githubUrl: 'https://github.com/ExpensiveMarites/CineVerse',
+    demoUrl: 'https://cine-verse-ebon.vercel.app',
   },
   {
-    id: "erp-system",
-    title: "Elizabeth Seton School ERP",
-    description:
-      "A school management platform where I contributed to workflow-driven features that helped connect admin processes with a cleaner digital experience.",
-    tech: [
-      "React",
-      ".NET Core",
-      "C#",
-      "ASP.NET",
-      "SQL Server",
-      "Tailwind CSS",
-      "LINQ",
-      "RDLC Reports",
-    ],
-    bannerUrl: new URL("../assets/ERP.png", import.meta.url).href,
-    githubUrl: "",
-    demoUrl: "",
-    note: "Private institutional system",
-    type: "fullstack",
-    status: "Enterprise Platform",
-    stats: [
-      { label: "Stack", value: "Full-Stack" },
-      { label: "Modules", value: "Enterprise" },
-      { label: "Role", value: "Developer" },
-    ],
-    overview:
-      "This ERP system gave me firsthand experience with the complexity of real administrative software and how strong user experience matters in daily operations.",
+    id: 'erp',
+    title: 'Elizabeth Seton School ERP',
+    shortTitle: 'School ERP',
+    kind: 'Internship',
+    role: 'Full-stack developer',
+    summary:
+      'A school-wide system for registrar, finance and HR. I built department modules, including a parent portal, as part of a team.',
     highlights: [
-      "Role-based administrative workflows",
-      "Data-driven reporting and queries",
-      "Full-stack collaboration with backend services",
+      'REST APIs in .NET Core, connected to React screens',
+      'SQL Server and LINQ queries written for each department',
+      'Automated RDLC reports that cut manual exports for staff',
     ],
-    challenge:
-      "The work required consistent logic, reliable data handling, and UI clarity for users managing real school operations.",
+    tech: ['React', 'ASP.NET Core', 'C#', 'SQL Server', 'LINQ', 'RDLC Reports', 'Tailwind CSS'],
+    images: [{ src: erp, alt: 'Sign-in page of the Elizabeth Seton School ERP' }],
+    challenge: 'Each department worked differently, but every module had to fit one shared system.',
     solution:
-      "I focused on stable feature implementation, cleaner integration points, and maintainable front-end interactions around the existing system.",
-    lessons:
-      "I learned how to balance reliability, maintainability, and usability in software that serves busy teams every day.",
-    impact:
-      "The experience strengthened my confidence working across business-critical systems rather than isolated demo apps.",
-    role: "Full-Stack Developer",
-    repoLabel: "Private Repository",
-    demoLabel: "Internal System",
-    imageAlt:
-      "Dashboard-style screenshot of the Elizabeth Seton School ERP system.",
+      'I kept to the existing database design, adapted the endpoints and queries per department, and reused the same React components across screens.',
+    lessons: 'How to add features to a large codebase without breaking what people already depend on.',
+    note: 'Private school system',
   },
   {
-    id: "portfolio-contact-automation",
-    title: "Portfolio Lead Automation (Zapier + AI)",
-    description:
-      "An automated pipeline that captures portfolio inquiries via webhook, logs them to a CRM sheet, and drafts an AI-generated reply in real time.",
-    tech: [
-      "React",
-      "TypeScript",
-      "REST API",
-      "Webhooks",
-      "Zapier",
-      "Google Sheets API",
-      "OpenAI",
-      "Slack API",
-    ],
-    bannerUrl: new URL("../assets/automation.png", import.meta.url).href,
-    githubUrl: "",
-    demoUrl: "",
-    note: "Live on this portfolio contact form",
-    type: "automation",
-    status: "Live Automation",
-    stats: [
-      { label: "Trigger", value: "Webhook" },
-      { label: "Steps", value: "4-Step Zap" },
-      { label: "Role", value: "Developer" },
-    ],
-    overview:
-      "Built to eliminate manual follow-up on portfolio inquiries, this project wires a React contact form directly into a multi-step automation: a REST webhook catches each submission, logs it to Google Sheets, notifies me on Slack, and uses AI to draft a ready-to-edit reply.",
+    id: 'school-website',
+    title: 'Elizabeth Seton School website',
+    shortTitle: 'School Website',
+    kind: 'Internship',
+    role: 'Web developer',
+    summary: 'I rebuilt the school’s official website in WordPress and took it from layout to a running server.',
     highlights: [
-      "Webhook-triggered REST API integration",
-      "Automated CRM logging via Google Sheets",
-      "AI-drafted reply suggestions on every inquiry",
-      "Real-time Slack notifications",
+      '6+ pages made fully responsive',
+      'Layout bugs fixed across devices and browsers',
+      'AWS server, domain and DNS set up by me',
     ],
-    challenge:
-      "Every portfolio inquiry needed a fast, personal response, but manually checking for and replying to new messages meant delays and inconsistent follow-up.",
-    solution:
-      "I connected the contact form to a Zapier webhook via a REST POST request, then chained automation steps to log, notify, and pre-draft a reply using AI turning a manual process into an instant pipeline.",
-    lessons:
-      "I learned how webhook-driven architectures connect front-end forms to multi-step backend automations, and how to design an AI prompt that produces genuinely usable output rather than generic text.",
-    impact:
-      "Every inquiry through this portfolio is now logged, surfaced instantly, and paired with a draft response  cutting response time from hours to minutes.",
-    role: "Full-Stack Developer",
-    repoLabel: "Source Available",
-    demoLabel: "Try the Contact Form",
-    imageAlt:
-      "Diagram of the portfolio contact form automation pipeline: webhook, Google Sheets, Slack, and AI reply drafting.",
-  },
-  {
-    id: "parent-registration-system",
-    title: "AfterSchool Parent Portal",
-    description:
-      "A full-stack registration platform where parents browse after-school classes, enroll their children, and pay online, backed by a dedicated admin dashboard for managing schools, sessions, and cancellations.",
-    tech: [
-      "React",
-      "TanStack Start",
-      "TanStack Router",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "Stripe",
-    ],
-    bannerUrl: new URL("../assets/parent-registration.png", import.meta.url)
-      .href,
-    githubUrl:
-      "https://github.com/ExpensiveMarites/Parent-Registration-System-With-Stripe",
-    demoUrl: "",
-    type: "fullstack",
-    status: "Personal Project",
-    stats: [
-      { label: "Stack", value: "Full-Stack" },
-      { label: "Auth", value: "Supabase" },
-      { label: "Payments", value: "Stripe" },
-    ],
-    overview:
-      "This project simulates a real after-school program's registration system end-to-end: parent-facing enrollment and payments on one side, and a role-gated admin dashboard on the other for running the program day to day.",
-    highlights: [
-      "Role-based auth separating parent and admin experiences",
-      "End-to-end Stripe checkout with server-side webhook verification",
-      "Admin dashboard with live stats across schools, classes, sessions, and registrations",
-      "Server-rendered routing via TanStack Start for fast, type-safe navigation",
-    ],
-    challenge:
-      "Coordinating multiple real-world workflows in one system, authentication, class/session scheduling, payment processing, and cancellation approvals, while keeping the parent and admin experiences cleanly separated and secure.",
-    solution:
-      "I structured the app around Supabase for auth and data with row-level security, added TanStack Start server routes to handle Stripe checkout and webhook events safely off the client, and built a route-guarded admin layer with its own dashboard and CRUD tooling.",
-    lessons:
-      "This project deepened my understanding of full-stack auth flows, payment webhook handling, and the render-timing pitfalls of client-side route guards, plus how to debug and fix a real production-style React re-render loop.",
-    impact:
-      'It shows I can take a project past the "CRUD demo" stage into something with real operational logic, payments, admin tooling, and role-based access, that mirrors what a small business would actually need.',
-    role: "Full-Stack Developer",
-    repoLabel: "GitHub Repository",
-    demoLabel: "Live Demo",
-    imageAlt:
-      "Dashboard screenshot of the AfterSchool Parent Portal admin interface.",
+    tech: ['WordPress', 'Elementor', 'AWS EC2', 'Ubuntu Server', 'Hostinger'],
+    images: [{ src: schoolWebsite, alt: 'Mobile home page of the Elizabeth Seton School website', portrait: true }],
+    challenge: 'One site had to work for students, parents and staff, on any screen.',
+    solution: 'I reorganized the content, simplified the layouts in Elementor, then set up an Ubuntu server on AWS EC2 with DNS through Hostinger.',
+    lessons: 'How to own a website from the first layout through to hosting.',
+    note: 'Private school project',
   },
 ];
 
-export const THE_WHY_STATEMENTS = [
+export const EXPERIENCE = [
   {
-    headline: "Building Software That Solves Real Problems.",
-    p: "I focus on creating responsive, scalable, and user-friendly applications that deliver practical value and great user experiences.",
+    period: 'January to May 2026',
+    title: 'Full-Stack and WordPress Developer (OJT)',
+    org: 'Elizabeth Seton School, Imus, Cavite',
+    points: [
+      'Built React and .NET Core modules for the school’s ERP, including a parent portal.',
+      'Automated reports that staff used to export by hand.',
+      'Rebuilt the school website and set up its hosting on AWS.',
+      'Worked in a shared codebase with Git branches and pull requests.',
+    ],
+  },
+];
+
+export const EDUCATION: { title: string; org: string; period?: string }[] = [
+  {
+    title: 'Bachelor of Engineering Technology, major in Computer Engineering',
+    org: 'Technological University of the Philippines, Cavite',
   },
   {
-    headline: "Fast Learner and Adaptable.",
-    p: "I quickly adapt to new technologies, frameworks, and project requirements. Whether working with ERP systems, WordPress, cloud platforms, or frontend development, I continuously improve my skills to meet project goals.",
+    title: 'AWS Command Line Interface: Getting Started',
+    org: 'Certification',
+    period: 'August 2026',
+  },
+];
+
+export const SKILL_GROUPS = [
+  {
+    title: 'Front end',
+    items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Framer Motion', 'HTML and CSS'],
+    proof: 'Parent Portal, CineVerse and this site',
   },
   {
-    headline: "Collaborative and Detail-Oriented.",
-    p: "I value communication, teamwork, and attention to detail. I enjoy solving problems, understanding user requirements, and delivering solutions that provide real business value.",
+    title: 'Back end',
+    items: ['ASP.NET Core', 'C#', 'REST APIs', 'TanStack Start', 'Stripe', 'Webhooks'],
+    proof: 'School ERP and Parent Portal',
+  },
+  {
+    title: 'Data',
+    items: ['SQL Server', 'PostgreSQL', 'Supabase', 'LINQ', 'RDLC Reports'],
+    proof: 'School ERP, Parent Portal and CineVerse',
+  },
+  {
+    title: 'Tools and cloud',
+    items: ['Git and GitHub', 'AWS EC2', 'Ubuntu Server', 'Vercel', 'WordPress', 'Zapier', 'AI-assisted development'],
+    proof: 'School website, CineVerse and this site',
   },
 ];
