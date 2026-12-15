@@ -3,8 +3,7 @@ import { Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import Avatar from './Avatar';
 
-const WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/28702908/4hhwmm2/';
-const EMPTY = { name: '', email: '', message: '' };
+const EMPTY = { name: '', email: '', message: '', company: '' };
 
 export default function Contact() {
   const [form, setForm] = useState(EMPTY);
@@ -15,8 +14,12 @@ export default function Contact() {
     e.preventDefault();
     setStatus('sending');
     try {
-      const response = await fetch(WEBHOOK_URL, { method: 'POST', body: JSON.stringify(form) });
-      if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      if (!response.ok) throw new Error(`The server returned ${response.status}`);
       setSentMessage(form.message);
       setForm(EMPTY);
       setStatus('sent');
@@ -58,17 +61,21 @@ export default function Contact() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block space-y-1.5 font-semibold">
                 <span>Name</span>
-                <input className="field" type="text" autoComplete="name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                <input className="field" type="text" autoComplete="name" maxLength={100} required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               </label>
               <label className="block space-y-1.5 font-semibold">
                 <span>Email</span>
-                <input className="field" type="email" autoComplete="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                <input className="field" type="email" autoComplete="email" maxLength={200} required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </label>
             </div>
             <label className="block space-y-1.5 font-semibold">
               <span>Message</span>
-              <textarea className="field resize-y" rows={4} required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+              <textarea className="field resize-y" rows={4} maxLength={5000} required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
             </label>
+            {/* Hidden from people. Bots fill it in, and the server ignores those messages. */}
+            <div className="hidden" aria-hidden="true">
+              <input type="text" name="company" tabIndex={-1} autoComplete="off" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
+            </div>
             {status === 'error' && (
               <p role="alert" className="font-semibold">
                 Your message didn&apos;t send. Please try again, or email me at {PROFILE.email}.
