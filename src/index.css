@@ -96,10 +96,6 @@ img {
   .tag {
     @apply rounded font-semibold text-forest-800 hover:underline;
   }
-
-  .field {
-    @apply w-full rounded-xl border border-forest-900/25 bg-white px-4 py-3 text-base text-forest-900 placeholder:text-soft;
-  }
 }
 
 .no-scrollbar {
