@@ -1,26 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
+/* Fresh emerald: a light page, white posts, bright emerald and warm gold. Change the site's colours here. */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, sans-serif;
+
+  --color-page: #eff5f2;
+  --color-forest-950: #0a1a14;
+  --color-forest-900: #0d211a; /* main text */
+  --color-forest-800: #0b6b50; /* the emerald */
+  --color-forest-700: #0a5a43; /* emerald when hovered */
+
+  --color-gold-200: #ffd976;
+  --color-gold-400: #f5b82e;
+  --color-gold-700: #8a5f00;
+
+  --color-soft: #4c6259; /* secondary text on white */
+  --color-mist: #d3e9e0; /* secondary text on emerald */
+  --color-line: #d9e5df;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
-  background-color: #020205;
-  color: #f3f4f6;
+  background: var(--color-page);
+  color: var(--color-forest-900);
   font-family: var(--font-sans);
-  line-height: 1.7;
-  overflow-x: hidden;
+  line-height: 1.5;
 }
 
-section[id] {
-  scroll-margin-top: 6rem;
+button {
+  cursor: pointer;
 }
 
 img {
@@ -28,44 +44,217 @@ img {
   max-width: 100%;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #020205;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #0a0a1a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #22d3ee;
+:focus-visible {
+  outline: 3px solid var(--color-gold-400);
+  box-shadow: 0 0 0 2px var(--color-forest-900);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background-color: rgba(34, 211, 238, 0.3);
-  color: #ffffff;
+  background: var(--color-gold-400);
+  color: var(--color-forest-950);
 }
 
-.text-glow-purple {
-  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.2);
+/* Post colours. The emerald tone also changes the secondary text, lines and button inside it. */
+.tone-emerald {
+  --color-soft: var(--color-mist);
+  --color-line: rgb(255 255 255 / 0.25);
+  --main: var(--color-gold-400);
+  --main-ink: var(--color-forest-950);
 }
 
-.text-glow-cyan {
-  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.2);
+@layer components {
+  .card {
+    @apply overflow-hidden rounded-2xl border border-line bg-white text-forest-900;
+  }
+
+  .card.tone-emerald {
+    @apply border-forest-800 bg-forest-800 text-white;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-bold transition-colors duration-200 disabled:cursor-wait disabled:opacity-70;
+  }
+  .btn-gold {
+    @apply bg-gold-400 text-forest-950 hover:bg-gold-200;
+  }
+  .btn-green {
+    @apply bg-forest-800 text-white hover:bg-forest-700;
+  }
+  /* Takes its colours from the post it sits in. */
+  .btn-main {
+    background: var(--main, var(--color-forest-800));
+    color: var(--main-ink, #fff);
+  }
+  .btn-main:hover {
+    filter: brightness(1.12);
+  }
+  .btn-line {
+    @apply border border-current/40 hover:bg-current/10;
+  }
+
+  .tag {
+    @apply rounded font-semibold text-forest-800 hover:underline;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-forest-900/25 bg-white px-4 py-3 text-base text-forest-900 placeholder:text-soft;
+  }
 }
 
-.bg-mesh-grid {
-  background-size: 40px 40px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-@media (pointer: fine) {
-  .custom-cursor-active {
-    cursor: none;
+.post {
+  animation: post-in 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+/* Posts swing in from alternate sides as they scroll into view. */
+@supports (animation-timeline: view()) {
+  article.post {
+    --from: -5deg;
+    transform-origin: 0 100%;
+    animation: swing-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45vh;
+  }
+  article.post:nth-child(even) {
+    --from: 5deg;
+    transform-origin: 100% 100%;
+  }
+}
+@keyframes swing-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(70px) rotate(var(--from)) scale(0.94);
+  }
+}
+@keyframes post-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.pop {
+  animation: pop 0.35s ease-out;
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.4);
+  }
+}
+
+.intro {
+  animation: intro 0.8s 0.85s cubic-bezier(0.7, 0, 0.15, 1) both;
+}
+@keyframes intro {
+  from {
+    clip-path: circle(150vmax at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(var(--r) at var(--x) var(--y));
+  }
+}
+.intro-letter {
+  animation: letter-up 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+@keyframes letter-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+.pop-out {
+  animation: pop-out 0.7s 1.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes pop-out {
+  from {
+    translate: 0 100%;
+  }
+}
+
+.marquee {
+  animation: marquee 50s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.story-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(#f5b82e, #ffd976 20%, #0b6b50 50%, #17a37c 70%, #f5b82e);
+  animation: spin 5s linear infinite;
+}
+
+.burst {
+  animation: burst 0.75s cubic-bezier(0.15, 0.8, 0.3, 1) forwards;
+}
+@keyframes burst {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(1.2);
+    opacity: 0;
+  }
+}
+.big-heart {
+  animation: big-heart 0.9s ease-out forwards;
+}
+@keyframes big-heart {
+  0% {
+    transform: scale(0);
+  }
+  35% {
+    transform: scale(1.2) rotate(-8deg);
+  }
+  70% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The bar fills, and when it ends the story moves on. */
+.story-progress {
+  animation: story 7s linear forwards;
+}
+@keyframes story {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(10 26 20 / 0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before {
+    animation: none !important;
+  }
+  .burst,
+  .big-heart {
+    display: none;
   }
 }
