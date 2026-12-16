@@ -6,8 +6,9 @@ import cineverseHome from '../assets/cineverse-home.webp';
 import cineverseDetails from '../assets/cineverse-details.webp';
 import cineverseGenres from '../assets/cineverse-genres.webp';
 import cineverseTv from '../assets/cineverse-tv.webp';
-import erp from '../assets/erp.webp';
-import schoolWebsite from '../assets/school-website.webp';
+import portalStage from '../assets/parent-portal-stage.webp';
+import erpStage from '../assets/erp-stage.webp';
+import schoolStage from '../assets/school-website-stage.webp';
 
 export const PROFILE = {
   name: 'Michaela Joyce Raquin',
@@ -23,6 +24,8 @@ export const PROFILE = {
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'parent-portal',
+    color: '#0b6b50',
+    ink: '#ffffff',
     title: 'AfterSchool Parent Portal',
     shortTitle: 'Parent Portal',
     kind: 'Personal project',
@@ -38,6 +41,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     tech: ['React', 'TypeScript', 'TanStack Start', 'Supabase', 'PostgreSQL', 'Stripe', 'Tailwind CSS', 'Vitest'],
     images: [
+      { src: portalStage, alt: 'Parent portal dashboard, class catalog and children pages' },
       { src: portalDashboard, alt: 'Parent dashboard with registrations and schedule' },
       { src: portalClasses, alt: 'Class catalog' },
       { src: portalChildren, alt: 'My children page' },
@@ -52,6 +56,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'cineverse',
+    color: '#f5b82e',
+    ink: '#0d211a',
     title: 'CineVerse',
     shortTitle: 'CineVerse',
     kind: 'Personal project',
@@ -80,27 +86,36 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'erp',
+    color: '#0d211a',
+    ink: '#ffffff',
     title: 'Elizabeth Seton School ERP',
     shortTitle: 'School ERP',
     kind: 'Internship',
     role: 'Full-stack developer',
     summary:
-      'A school-wide system for registrar, finance and HR. I built department modules, including a parent portal, as part of a team.',
+      'During my internship, I built department modules for the school’s ERP, including a parent portal: the screens, the APIs and the database queries.',
     highlights: [
-      'REST APIs in .NET Core, connected to React screens',
-      'SQL Server and LINQ queries written for each department',
-      'Automated RDLC reports that cut manual exports for staff',
+      'Built the modules assigned to me, including a parent portal, and connected them to the existing system',
+      'Built REST API endpoints in .NET Core, adapted to how each department handles its data',
+      'Wrote and refined SQL and LINQ queries for each department, using the existing database design',
+      'Built reusable React components with Tailwind CSS for the module screens',
+      'Automated key reports with RDLC, so staff have less to export by hand',
+      'Worked with the team through Git branches and pull requests',
     ],
     tech: ['React', 'ASP.NET Core', 'C#', 'SQL Server', 'LINQ', 'RDLC Reports', 'Tailwind CSS'],
-    images: [{ src: erp, alt: 'Sign-in page of the Elizabeth Seton School ERP' }],
+    images: [
+      { src: erpStage, alt: 'Sign-in page of the Elizabeth Seton School ERP, with the form enlarged' },
+    ],
     challenge: 'Each department worked differently, but every module had to fit one shared system.',
     solution:
-      'I kept to the existing database design, adapted the endpoints and queries per department, and reused the same React components across screens.',
+      'I built my assigned modules from the React screens to the .NET Core endpoints and SQL queries. I kept the existing database design and adapted each endpoint to the department that uses it.',
     lessons: 'How to add features to a large codebase without breaking what people already depend on.',
-    note: 'Private school system',
+    note: 'Private school system, so only the sign-in page is shown',
   },
   {
     id: 'school-website',
+    color: '#8fd0b5',
+    ink: '#0d211a',
     title: 'Elizabeth Seton School website',
     shortTitle: 'School Website',
     kind: 'Internship',
@@ -112,7 +127,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'AWS server, domain and DNS set up by me',
     ],
     tech: ['WordPress', 'Elementor', 'AWS EC2', 'Ubuntu Server', 'Hostinger'],
-    images: [{ src: schoolWebsite, alt: 'Mobile home page of the Elizabeth Seton School website', portrait: true }],
+    images: [
+      { src: schoolStage, alt: 'Elizabeth Seton School website on phones' },
+    ],
     challenge: 'One site had to work for students, parents and staff, on any screen.',
     solution: 'I reorganized the content, simplified the layouts in Elementor, then set up an Ubuntu server on AWS EC2 with DNS through Hostinger.',
     lessons: 'How to own a website from the first layout through to hosting.',

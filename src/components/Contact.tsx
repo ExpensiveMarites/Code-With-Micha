@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Check, Copy, Linkedin, Mail } from 'lucide-react';
+import { Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
-import Avatar from './Avatar';
 
 const MAILTO = `mailto:${PROFILE.email}?subject=${encodeURIComponent('Hello from your portfolio')}`;
 
@@ -19,37 +18,34 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="card !rounded-none sm:!rounded-2xl">
-      <header className="flex items-center gap-3 bg-forest-800 px-5 py-4 text-white">
-        <Avatar />
-        <div className="leading-tight">
-          <h2 id="contact-title" className="font-display text-xl font-bold">
-            Message Micha
+    <footer id="contact" aria-labelledby="contact-title" className="relative z-10 bg-white">
+      <div className="contact-panel rounded-t-[2rem] bg-emerald text-white md:rounded-t-[3rem]">
+        <div className="mx-auto max-w-[76rem] px-5 pb-8 pt-16 md:px-10 md:pt-28">
+          <h2 id="contact-title" className="max-w-[40rem] text-[clamp(1.9rem,4.2vw,3.4rem)] font-semibold leading-[1.08] tracking-tight">
+            Hiring, or need a web app built?
           </h2>
-          <p className="mt-0.5 text-sm text-mist">{PROFILE.available}</p>
-        </div>
-      </header>
-
-      <div className="space-y-3 p-5">
-        <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-line px-4 py-3">
-          Hiring a full-stack developer, or need a website or web app built? Tell me what you need.
-        </p>
-        <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-line px-4 py-3">
-          Email me at <strong className="inline-block">{PROFILE.email}</strong>
-        </p>
-        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
-          <a href={MAILTO} className="btn btn-gold">
-            <Mail className="h-4 w-4" /> Email me
-          </a>
-          <button type="button" onClick={copy} className="btn btn-line">
-            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            <span aria-live="polite">{copied ? 'Email copied' : 'Copy email'}</span>
-          </button>
-          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-line">
-            <Linkedin className="h-4 w-4" /> LinkedIn
-          </a>
+          <p className="mt-4 text-lg text-mist">{PROFILE.available}. Tell me what you need.</p>
+          <p className="mt-8 text-lg font-semibold">{PROFILE.email}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={MAILTO} className="btn bg-gold text-ink hover:bg-gold-light">
+              <Mail className="h-4 w-4" /> Email me
+            </a>
+            <button type="button" onClick={copy} className="btn border border-white/50 hover:bg-white/10">
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              <span aria-live="polite">{copied ? 'Email copied' : 'Copy email'}</span>
+            </button>
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="btn border border-white/50 hover:bg-white/10">
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </a>
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="btn border border-white/50 hover:bg-white/10">
+              <Github className="h-4 w-4" /> GitHub
+            </a>
+          </div>
+          <p className="mt-16 border-t border-white/25 pt-6 text-sm text-mist">
+            © {new Date().getFullYear()} {PROFILE.name}, {PROFILE.location}
+          </p>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }
