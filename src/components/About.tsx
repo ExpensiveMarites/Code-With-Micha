@@ -5,7 +5,6 @@ const INTRO =
   'I’m Micha, a full-stack developer from Cavite. I design the screens, write the server code and set up the database, so one person can take your idea all the way to a working product.';
 
 export default function About() {
-  const job = EXPERIENCE[0];
   return (
     <section id="about" aria-labelledby="about-title" className="relative z-10 rounded-t-[2rem] bg-white md:rounded-t-[3rem]">
       <div className="mx-auto max-w-[76rem] px-5 pb-16 pt-24 md:px-10 md:py-28">
@@ -30,20 +29,29 @@ export default function About() {
           </div>
         </div>
 
-        <div className="reveal mt-16 grid gap-6 border-t border-ink/15 pt-8 md:mt-24 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
-          <div>
-            <h3 className="text-xl font-semibold">Experience</h3>
-            <p className="mt-2 text-soft">{job.period}</p>
-          </div>
-          <div>
-            <p className="text-lg font-semibold">{job.title}</p>
-            <p className="text-soft">{job.org}</p>
-            <ul className="mt-4 space-y-2 leading-relaxed">
-              {job.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </div>
+        <div className="mt-16 md:mt-24">
+          <h3 className="sr-only">Experience</h3>
+          {EXPERIENCE.map((job, i) => (
+            <div key={job.org} className={`reveal grid gap-6 border-t border-ink/15 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12 ${i ? 'mt-12' : ''}`}>
+              <div>
+                {i === 0 && (
+                  <p aria-hidden="true" className="mb-2 text-xl font-semibold">
+                    Experience
+                  </p>
+                )}
+                <p className="text-soft">{job.period}</p>
+              </div>
+              <div>
+                <h4 className="text-lg font-semibold">{job.title}</h4>
+                <p className="text-soft">{job.org}</p>
+                <ul className="mt-4 space-y-2 leading-relaxed">
+                  {job.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="reveal mt-12 grid gap-6 border-t border-ink/15 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
