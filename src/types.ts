@@ -1,14 +1,15 @@
 export interface ProjectImage {
   src: string;
   alt: string;
-  /** Tall phone screenshots are shown whole instead of cropped. */
-  portrait?: boolean;
 }
 
 export interface ProjectItem {
   id: string;
+  /** Background colour of the project, and the text colour that reads on it. */
+  color: string;
+  ink: string;
   title: string;
-  /** Short name for stories. */
+  /** Short name for the gallery menu. */
   shortTitle: string;
   kind: string;
   role: string;

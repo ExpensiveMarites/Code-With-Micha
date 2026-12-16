@@ -1,6 +1,6 @@
 # Code With Micha
 
-My portfolio, designed like a social media feed. Projects are posts you can like, swipe through and filter by hashtag.
+My portfolio, built as a 3D gallery. Drag the ring of curved screens to spin it, and open one to read the story behind the project.
 
 **Live site:** https://code-with-micha.vercel.app
 
@@ -8,15 +8,15 @@ My portfolio, designed like a social media feed. Projects are posts you can like
 
 ## Features
 
-- Project posts with swipeable screenshots and the problem, solution and lessons behind each one
-- Project stories that play by themselves and can be paused
-- Hashtags and skills that filter the projects
-- Animations that turn off for visitors who prefer reduced motion
-- Layouts for phones and desktops
+- 3D gallery that works by drag, swipe, click or keyboard, with a pause button
+- Each screen flies open into its project: the problem, what I built, what I learned and more screenshots
+- Every project has its own link, and the browser's Back button closes it
+- Text, photo and sections that move with the scroll
+- Less motion for visitors who ask for it, and a plain image when 3D is not available
 
 ## Built with
 
-React, TypeScript, Vite and Tailwind CSS, hosted on Vercel.
+React, TypeScript, Three.js, Vite and Tailwind CSS, hosted on Vercel.
 
 ## Run it locally
 

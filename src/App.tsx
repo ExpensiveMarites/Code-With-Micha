@@ -1,52 +1,57 @@
 import { useEffect, useState } from 'react';
-import Intro from './components/Intro';
-import Navigation from './components/Navigation';
-import ProfileHeader from './components/ProfileHeader';
-import Stories from './components/Stories';
-import StoryViewer from './components/StoryViewer';
-import Feed, { type View } from './components/Feed';
-import Sidebar from './components/Sidebar';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import About from './components/About';
+import Contact from './components/Contact';
+import ProjectView from './components/ProjectView';
+import { PROJECTS_DATA as PROJECTS } from './data/portfolioData';
+
+interface OpenProject {
+  index: number;
+  from?: DOMRect;
+}
+
+/** Each project has its own link, for example /#cineverse. */
+const fromAddress = (): OpenProject | null => {
+  const index = PROJECTS.findIndex((project) => `#${project.id}` === window.location.hash);
+  return index < 0 ? null : { index };
+};
 
 export default function App() {
-  const [view, setView] = useState<View>('all');
-  const [tag, setTag] = useState<string | null>(null);
-  const [story, setStory] = useState<number | null>(null);
+  const [project, setProject] = useState<OpenProject | null>(fromAddress);
 
-  // Opens the right post when someone follows a shared link.
+  // Keeps the browser's Back button working: it closes an open project.
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView();
+    const sync = () => setProject(fromAddress());
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
   }, []);
 
-  const scrollTo = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
-
-  const show = (next: View) => {
-    setTag(null);
-    setView(next);
-    scrollTo(next === 'all' ? 'top' : 'feed');
+  const open = (index: number, from?: DOMRect) => {
+    window.history.pushState({ project: true }, '', `#${PROJECTS[index].id}`);
+    setProject({ index, from });
   };
-  const showTag = (next: string) => {
-    setView('all');
-    setTag(next);
-    scrollTo('feed');
+  const next = () => {
+    if (!project) return;
+    const index = (project.index + 1) % PROJECTS.length;
+    window.history.replaceState(window.history.state, '', `#${PROJECTS[index].id}`);
+    setProject({ index });
   };
-  const message = () => {
-    setTag(null);
-    setView('all');
-    scrollTo('contact');
+  const close = () => {
+    setProject(null);
+    if (window.history.state?.project) window.history.back();
+    else window.history.replaceState(null, '', window.location.pathname);
   };
 
   return (
-    <div id="top" className="mx-auto grid overflow-x-clip max-w-[76rem] md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-6 md:px-5 lg:grid-cols-[4.5rem_minmax(0,38rem)_minmax(0,1fr)] xl:grid-cols-[14rem_minmax(0,38rem)_minmax(0,1fr)]">
-      <Intro />
-      <Navigation view={tag ? null : view} onShow={show} onMessage={message} />
-      <main className="min-w-0 pb-24 md:py-5">
-        <ProfileHeader onMessage={message} />
-        <Stories onOpen={setStory} />
-        <Feed view={view} tag={tag} onShow={show} onTag={showTag} onClearTag={() => setTag(null)} onStory={setStory} />
+    <>
+      <Header />
+      <main>
+        <Hero covered={project !== null} onOpen={open} />
+        <About />
       </main>
-      <Sidebar activeTag={tag} onTag={showTag} onMessage={message} />
-      {story !== null && <StoryViewer start={story} onClose={() => setStory(null)} />}
-    </div>
+      <Contact />
+      {project && <ProjectView index={project.index} from={project.from} onClose={close} onNext={next} />}
+    </>
   );
 }
